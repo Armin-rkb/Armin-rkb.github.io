@@ -1,7 +1,7 @@
 /* Quest Forge: page styles on top of the portfolio's styles.css tokens */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.qf-top { padding: 22px var(--pad); max-width: 980px; margin: 0 auto; }
+.qf-top { padding: 22px var(--pad); max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .qf-back { color: var(--muted); text-decoration: none; font-size: 14px; }
 .qf-back:hover { color: var(--mint); }
 

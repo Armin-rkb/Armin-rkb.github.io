@@ -2,7 +2,34 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const KIND = { studio: "Studio", university: "University", personal: "Personal" };
+
+  /* ---------- Language: English is in the HTML, Dutch comes from i18n.js ---------- */
+  let lang = detectLang();
+  const S = () => STR[lang];
+  // a project's field in the current language (Dutch overrides live in PROJECTS_NL)
+  const T = (p, field) => (lang === "nl" && PROJECTS_NL[p.title]?.[field]) || p[field];
+  const L = (v) => (typeof v === "string" ? v : v[lang]);
+
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach((el) => {
+      if (el._en == null) el._en = el.innerHTML;
+      el.innerHTML = lang === "nl" ? NL[el.dataset.i18n] ?? el._en : el._en;
+    });
+    $$("[data-i18n-attr]").forEach((el) => {
+      el._enAttr ??= {};
+      for (const pair of el.dataset.i18nAttr.split(";")) {
+        const [attr, key] = pair.split(":");
+        if (el._enAttr[attr] == null) el._enAttr[attr] = el.getAttribute(attr);
+        el.setAttribute(attr, lang === "nl" ? NL[key] ?? el._enAttr[attr] : el._enAttr[attr]);
+      }
+    });
+    const desc = $('meta[name="description"]');
+    desc._en ??= desc.content;
+    desc.content = lang === "nl" ? NL["meta.desc"] : desc._en;
+    $$(".lang-btn [data-l]").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
+  }
+  applyStatic();
 
   /* ---------- Starfield: flies toward you, tilts with the mouse, speeds up on scroll ---------- */
   const canvas = $("#stars");
@@ -85,13 +112,14 @@
   });
 
   /* ---------- Typed role line ---------- */
-  const roles = ["games people love.", "VR worlds in Unreal.", "playful things for kids.", "tools with AI in the loop.", "ideas into prototypes."];
   const typed = $(".typed");
-  if (reduced) typed.textContent = roles[0];
+  let r = 0, i = 0, del = false;
+  const resetTyped = () => { r = 0; i = 0; del = false; if (reduced) typed.textContent = S().roles[0]; };
+  if (reduced) resetTyped();
   else {
-    let r = 0, i = 0, del = false;
     (function tick() {
-      const word = roles[r];
+      const roles = S().roles;
+      const word = roles[r % roles.length];
       typed.textContent = word.slice(0, i);
       if (!del && i === word.length) { del = true; return setTimeout(tick, 1800); }
       if (del && i === 0) { del = false; r = (r + 1) % roles.length; }
@@ -103,26 +131,32 @@
   /* ---------- Projects ---------- */
   const grid = $("#grid");
   const thumbOf = (p) => (p.video ? `https://i.ytimg.com/vi/${p.video}/hqdefault.jpg` : p.image);
-  PROJECTS.forEach((p, idx) => {
-    const card = document.createElement("button");
-    card.className = "card" + (p.featured ? " featured" : "");
-    card.dataset.kind = p.kind;
-    card.dataset.idx = idx;
-    card.style.setProperty("--d", `${(idx % 3) * 0.08}s`);
-    card.setAttribute("aria-label", `${p.title}: open details`);
-    card.innerHTML = `
-      <div class="thumb">
-        <img src="${thumbOf(p)}" alt="" loading="lazy" />
-        <span class="badge">${KIND[p.kind]}</span>
-        ${p.video ? '<span class="play" aria-hidden="true"></span>' : ""}
-      </div>
-      <div class="card-body">
-        <h3>${p.title}</h3>
-        <p class="sub">${p.company ? p.company + " · " : ""}${p.genre}</p>
-        <div class="tags">${[p.engine, p.language].filter(Boolean).map((t) => `<span>${t}</span>`).join("")}${p.time ? `<span>${p.time}</span>` : ""}</div>
-      </div>`;
-    grid.appendChild(card);
-  });
+  let filter = "all";
+  function renderProjects(revealNow = false) {
+    grid.replaceChildren();
+    PROJECTS.forEach((p, idx) => {
+      const card = document.createElement("button");
+      card.className = "card" + (p.featured ? " featured" : "") + (revealNow ? " pop" : "");
+      card.dataset.kind = p.kind;
+      card.dataset.idx = idx;
+      card.style.setProperty("--d", revealNow ? "0s" : `${(idx % 3) * 0.08}s`);
+      card.setAttribute("aria-label", `${T(p, "title")}: ${S().openDetails}`);
+      card.innerHTML = `
+        <div class="thumb">
+          <img src="${thumbOf(p)}" alt="" loading="lazy" />
+          <span class="badge">${S().kind[p.kind]}</span>
+          ${p.video ? '<span class="play" aria-hidden="true"></span>' : ""}
+        </div>
+        <div class="card-body">
+          <h3>${T(p, "title")}</h3>
+          <p class="sub">${p.company ? p.company + " · " : ""}${T(p, "genre")}</p>
+          <div class="tags">${[T(p, "engine"), p.language].filter(Boolean).map((t) => `<span>${t}</span>`).join("")}${T(p, "time") ? `<span>${T(p, "time")}</span>` : ""}</div>
+        </div>`;
+      card.classList.toggle("hide", filter !== "all" && p.kind !== filter);
+      grid.appendChild(card);
+    });
+  }
+  renderProjects();
 
   // 3D tilt and a light that follows the pointer
   if (!reduced && matchMedia("(hover: hover)").matches) {
@@ -145,7 +179,7 @@
   // Filters
   $$(".chip").forEach((chip) => chip.addEventListener("click", () => {
     $$(".chip").forEach((c) => { c.classList.toggle("active", c === chip); c.setAttribute("aria-selected", c === chip); });
-    const f = chip.dataset.filter;
+    const f = (filter = chip.dataset.filter);
     let n = 0;
     $$(".card").forEach((card) => {
       const show = f === "all" || card.dataset.kind === f;
@@ -162,28 +196,45 @@
     if (card) openProject(PROJECTS[card.dataset.idx]);
   });
   function openProject(p) {
-    $(".m-media", modal).innerHTML = p.video
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${p.video}?autoplay=1&rel=0" title="${p.title} video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-      : `<img src="${p.image}" alt="${p.title}" />`;
-    $(".m-kind", modal).textContent = KIND[p.kind] + (p.kind !== "studio" ? " project" : "");
-    $("#m-title").textContent = p.title;
-    const facts = [["Role", p.role], ["Company", p.company], ["Genre", p.genre], ["Platform", p.platform],
-      ["Engine", p.engine], ["Language", p.language], ["Team", p.team], ["Time", p.time], ["Status", p.status]];
+    const title = T(p, "title"), media = $(".m-media", modal);
+    if (p.video) {
+      media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.video}?autoplay=1&rel=0" title="${title} video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    } else {
+      const imgs = p.gallery || [p.image];
+      media.innerHTML = `<img class="m-main" src="${imgs[0]}" alt="${S().imageOf(title, 1)}" />` + (imgs.length > 1
+        ? `<div class="m-thumbs">${imgs.map((src, i) => `<button class="${i ? "" : "on"}" data-src="${src}" aria-label="${S().imageOf(title, i + 1)}"><img src="${src}" alt="" /></button>`).join("")}</div>`
+        : "");
+    }
+    $(".m-kind", modal).textContent = S().kindLong[p.kind];
+    $("#m-title").textContent = title;
+    const f = S().facts;
+    const facts = [[f.role, T(p, "role")], [f.company, p.company], [f.genre, T(p, "genre")], [f.platform, T(p, "platform")],
+      [f.engine, T(p, "engine")], [f.language, p.language], [f.team, T(p, "team")], [f.time, T(p, "time")], [f.status, T(p, "status")]];
     $(".m-facts", modal).innerHTML = facts.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-    $(".m-points", modal).innerHTML = p.points.map((t) => `<li>${t}</li>`).join("");
-    $(".m-link", modal).innerHTML = p.link ? `<a class="btn primary" href="${p.link.href}" target="_blank" rel="noopener">Play on ${p.link.label} ↗</a>` : "";
-    if (p.link?.label === "GitHub") $(".m-link a", modal).textContent = "View on GitHub ↗";
-    if (p.link?.text) $(".m-link a", modal).textContent = p.link.text;
+    $(".m-points", modal).innerHTML = T(p, "points").map((t) => `<li>${t}</li>`).join("");
+    let linkText = "";
+    if (p.link) linkText = T(p, "linkText") || p.link.text || (p.link.label === "GitHub" ? S().github : S().playOn(p.link.label));
+    $(".m-link", modal).innerHTML = p.link ? `<a class="btn primary" href="${p.link.href}" target="_blank" rel="noopener">${linkText}</a>` : "";
     modal.showModal();
   }
+  modal.addEventListener("click", (e) => {
+    const b = e.target.closest(".m-thumbs button");
+    if (!b) return;
+    $(".m-main", modal).src = b.dataset.src;
+    $(".m-main", modal).alt = b.getAttribute("aria-label");
+    $$(".m-thumbs button", modal).forEach((x) => x.classList.toggle("on", x === b));
+  });
   const closeModal = () => modal.close();
   $(".close", modal).addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   modal.addEventListener("close", () => { $(".m-media", modal).innerHTML = ""; });
 
   /* ---------- Skills ---------- */
-  $("#skills").innerHTML = Object.entries(SKILLS).map(([group, items]) =>
-    `<div class="skill-group"><h4>${group}</h4><ul>${items.map((s, i) => `<li style="--d:${i * 0.06}s">${s}</li>`).join("")}</ul></div>`).join("");
+  const renderSkills = () => {
+    $("#skills").innerHTML = SKILLS.map((g) =>
+      `<div class="skill-group"><h4>${g[lang]}</h4><ul>${g.items.map((s, i) => `<li style="--d:${i * 0.06}s">${L(s)}</li>`).join("")}</ul></div>`).join("");
+  };
+  renderSkills();
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -249,7 +300,7 @@
   const showToast = (msg) => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove("show"), 2200); };
   $(".copy").addEventListener("click", async (e) => {
     const email = e.currentTarget.dataset.email;
-    try { await navigator.clipboard.writeText(email); showToast("Email copied. Talk soon!"); }
+    try { await navigator.clipboard.writeText(email); showToast(S().copied); }
     catch { location.href = "mailto:" + email; }
   });
 
@@ -262,10 +313,21 @@
       pos = 0; warp = 40;
       document.body.classList.add("warp");
       setTimeout(() => document.body.classList.remove("warp"), 1600);
-      scrollTo({ top: 0 }); showToast("+30 lives. Hyperspace engaged 🚀");
+      scrollTo({ top: 0 }); showToast(S().konami);
       if (!running) { reduced || start(); }
     }
   });
 
   $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- EN / NL switch ---------- */
+  $(".lang-btn").addEventListener("click", () => {
+    lang = lang === "nl" ? "en" : "nl";
+    try { localStorage.setItem("lang", lang); } catch {}
+    if (modal.open) modal.close();
+    applyStatic();
+    renderProjects(true);
+    renderSkills();
+    resetTyped();
+  });
 })();

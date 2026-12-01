@@ -1,7 +1,9 @@
 // All portfolio content lives here, so adding a project is one new entry.
 // kind: "studio" | "university" | "personal"
 // video: a YouTube id (thumbnail and player come from it), or image: a file in assets/
+// gallery: optional extra images shown in the detail view
 // link: { href, label } for the store or itch page (optional text overrides the button label)
+// Dutch text for a project lives in PROJECTS_NL below, keyed by the English title.
 
 window.PROJECTS = [
   {
@@ -12,10 +14,11 @@ window.PROJECTS = [
     genre: "Sensory painting game",
     platform: "Pillo Play (pressure-sensing cushion)",
     image: "assets/paint-splatters.jpg",
+    gallery: ["assets/paint-splatters.jpg", "assets/paint-splatters-house.jpg"],
     link: { href: "https://pillo.nl/de-games/", label: "Pillo", text: "See it on pillo.nl ↗" },
     points: [
       "Came up with, designed and led the game from concept to release",
-      "Squeeze, push or hit the cushion to fling paint across the room; the harder you press, the bigger the splatter",
+      "Squeeze, push or hit the cushion to fling paint through the rooms of a cosy house; the harder you press, the bigger the splatter",
       "Built for players with intellectual or multiple disabilities: every touch gives a satisfying result, even for slow reactions",
     ],
     featured: true,
@@ -195,10 +198,138 @@ window.PROJECTS = [
   },
 ];
 
-window.SKILLS = {
-  Languages: ["C++", "C#", "TypeScript", "JavaScript"],
-  "Engines & frameworks": ["Unity", "Unreal Engine", "React", "Phaser", "SFML"],
-  Design: ["Prototyping", "Wireframing", "Storyboarding", "Gamification"],
-  "AI-assisted development": ["Claude Code", "Claude API", "Structured outputs", "Multi-agent workflows", "Prompt & context engineering", "AI-assisted testing & code review", "Build & release automation"],
-  "Source control": ["Git", "Perforce", "Fork", "Sourcetree", "TortoiseSVN"],
+window.PROJECTS_NL = {
+  "Paint Splatters": {
+    title: "Verfspetters",
+    role: "Game designer, lead en developer",
+    genre: "Prikkelende schildergame",
+    platform: "Pillo Play (kussen met druksensor)",
+    linkText: "Bekijk op pillo.nl ↗",
+    points: [
+      "Het idee bedacht, de game ontworpen en de ontwikkeling geleid, van concept tot release",
+      "Knijp, duw of sla op het kussen om verf door de kamers van een knus huis te laten spatten; hoe harder je drukt, hoe groter de spetter",
+      "Gemaakt voor spelers met een verstandelijke of meervoudige beperking: elke aanraking geeft een mooi resultaat, ook bij trage reacties",
+    ],
+  },
+  "Cut the Rope 3": {
+    genre: "Natuurkundige puzzelgame",
+    points: ["Gameplaymechanics", "Features prototypen", "Bugfixes en onderhoud"],
+  },
+  "Wayward Shoals": {
+    genre: "Mysterie, avontuur",
+    platform: "Demoproject",
+    points: ["Racechallenges", "Mechanics uitbreiden en refactoren", "Bugfixes en onderhoud"],
+  },
+  "Metro Awakening VR": {
+    role: "Stagiair VR Programmer",
+    genre: "Actie, avontuur",
+    points: ["Gevoel van gewicht in VR", "Spawnsysteem", "Bugfixes"],
+  },
+  "Hubris VR": {
+    role: "Stagiair VR Gameplay Programmer",
+    genre: "Sciencefiction VR-actieavontuur",
+    points: ["Interactieve objecten", "VR-puzzels", "VR-mechanics", "Kernlevel"],
+  },
+  "Vedelem: The Golden Horde": {
+    genre: "Real-time strategy",
+    team: "6 programmeurs, 8 artists, 4 designers",
+    points: ["Camera", "Hoofdmenu", "Onboarding", "Units selecteren (DOTS)", "Gedrag van gebouwen (DOTS)", "Grid en gebouwen plaatsen (DOTS)"],
+  },
+  "MarbleGround Construct": {
+    genre: "3D-puzzel- en bouwgame",
+    team: "2 programmeurs, 3 artists, 3 designers",
+    time: "8 weken",
+    points: ["Knikkerfysica", "Inventaris", "Items plaatsen en bouwen", "Menu's en UI", "Tool om items te maken"],
+  },
+  "Streamlined Mastermind": {
+    genre: "3D-stealthstrategie",
+    team: "5 programmeurs, 8 artists, 5 designers",
+    time: "8 weken",
+    points: ["AI-bewakers", "Gezichtsveld-detectie voor AI", "Win- en verliescondities", "Menu's en UI"],
+  },
+  "Helios Engine": {
+    genre: "Zijwaarts scrollende shoot 'em up",
+    engine: "Eigen engine",
+    team: "1 gameplay-, 2 engine-, 1 graphics-programmeur",
+    time: "8 weken",
+    points: ["Alle gameplayfunctionaliteit", "Spelerbesturing", "Gedrag van vijanden", "Pick-ups en power-ups"],
+  },
+  "Crime Engine": {
+    genre: "Isometrische stealthstrategie",
+    engine: "Eigen engine",
+    team: "4 gameplay-, 2 engine-, 2 graphics-programmeurs",
+    time: "8 weken",
+    points: ["AI-patrouilles", "Gezichtsveld-detectie voor AI", "Behaviour tree"],
+  },
+  "Quest Forge": {
+    genre: "AI-tool voor questontwerp",
+    platform: "Web (probeer het in je browser)",
+    linkText: "Probeer Quest Forge ↗",
+    points: [
+      "Beschrijf een personage of plek en Claude ontwerpt een complete side quest: opdrachtgever, doelen, een keuze met gevolgen en een twist",
+      "Structured outputs: een Zod-schema garandeert game-klare JSON die je zo in een quest- of dialoogsysteem laadt",
+      "Draait in de browser met de officiële Anthropic SDK en de eigen key van de bezoeker; geen backend",
+      "Vangt foute keys, rate limits en geweigerde verzoeken netjes op, met een fallbackmodel aan de serverkant",
+    ],
+  },
+  TAPESBOUND: {
+    genre: "2D-rollenspel",
+    team: "1 programmeur, 1 artist, 1 designer",
+    status: "In ontwikkeling",
+    points: ["Dialoogsysteem", "Finite state machine voor NPC's", "Quests (in ontwikkeling)"],
+  },
+  "Space DOTS": {
+    genre: "3D-simulatie van ruimteschipgevechten",
+    status: "In ontwikkeling",
+    points: ["Gebouwd om Unity DOTS te leren", "Multithreaded jobs", "Burst compiler"],
+  },
+  Halluscape: {
+    time: "24-uurs game jam",
+    points: ["Hallucinerende vijanden", "Zichtlijnen"],
+  },
 };
+
+// Skill groups: name in both languages; items are either shared or { en, nl }.
+window.SKILLS = [
+  { en: "Languages", nl: "Programmeertalen", items: ["C++", "C#", "TypeScript", "JavaScript"] },
+  { en: "Engines & frameworks", nl: "Engines & frameworks", items: ["Unity", "Unreal Engine", "React", "Phaser", "SFML"] },
+  {
+    en: "Design", nl: "Design",
+    items: [
+      { en: "Game design", nl: "Game design" },
+      { en: "Level design", nl: "Level design" },
+      { en: "Quest & narrative design", nl: "Quest- & verhaalontwerp" },
+      { en: "UX/UI design", nl: "UX/UI-design" },
+      { en: "Accessible & inclusive design", nl: "Toegankelijk & inclusief ontwerp" },
+      { en: "Serious games", nl: "Serious games" },
+      { en: "Alternative controllers", nl: "Alternatieve controllers" },
+      { en: "Game feel", nl: "Game feel" },
+      { en: "Playtesting & iteration", nl: "Playtesten & itereren" },
+      { en: "Prototyping", nl: "Prototypen" },
+      { en: "Wireframing", nl: "Wireframing" },
+      { en: "Storyboarding", nl: "Storyboarding" },
+      { en: "Gamification", nl: "Gamificatie" },
+    ],
+  },
+  {
+    en: "AI-assisted development", nl: "AI-ondersteund ontwikkelen",
+    items: [
+      "Claude Code", "Claude API", "Structured outputs",
+      { en: "Multi-agent workflows", nl: "Multi-agent-workflows" },
+      { en: "Prompt & context engineering", nl: "Prompt- & context-engineering" },
+      { en: "AI-assisted testing & code review", nl: "Testen & code review met AI" },
+      { en: "Build & release automation", nl: "Build- & release-automatisering" },
+    ],
+  },
+  {
+    en: "Creative", nl: "Creatief",
+    items: [
+      { en: "Photography", nl: "Fotografie" },
+      { en: "Video editing", nl: "Videobewerking" },
+      { en: "Clothing design", nl: "Kleding ontwerpen" },
+      { en: "Music", nl: "Muziek" },
+      { en: "Drawing", nl: "Tekenen" },
+    ],
+  },
+  { en: "Source control", nl: "Versiebeheer", items: ["Git", "Perforce", "Fork", "Sourcetree", "TortoiseSVN"] },
+];

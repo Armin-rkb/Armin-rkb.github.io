@@ -16,45 +16,46 @@
 <body>
   <header class="qf-top">
     <a class="qf-back mono" href="../../#projects">← armin-rkb.github.io</a>
+    <button class="lang-btn mono" type="button" aria-label="Nederlands / English"><span data-l="en">EN</span><span data-l="nl">NL</span></button>
   </header>
 
   <main class="qf">
     <section class="qf-intro">
-      <p class="mono kicker">// lab experiment</p>
+      <p class="mono kicker" data-i18n="kicker">// lab experiment</p>
       <h1>Quest <span class="grad">Forge</span></h1>
-      <p class="lede">Describe a character, a place or a feeling. Claude designs a playable side quest around it: a quest giver, objectives, a real choice and a twist, returned as game-ready JSON you could load straight into a dialogue or quest system.</p>
+      <p class="lede" data-i18n="lede">Describe a character, a place or a feeling. Claude designs a playable side quest around it: a quest giver, objectives, a real choice and a twist, returned as game-ready JSON you could load straight into a dialogue or quest system.</p>
     </section>
 
     <section class="qf-panel" aria-labelledby="forge-h">
-      <h2 id="forge-h" class="sr-only">Forge a quest</h2>
+      <h2 id="forge-h" class="sr-only" data-i18n="forgeH">Forge a quest</h2>
 
       <label class="field">
-        <span class="mono label">Seed</span>
-        <textarea id="seed" rows="3" maxlength="600" placeholder="A retired lighthouse keeper who still lights the lamp every night, even though the sea dried up years ago."></textarea>
+        <span class="mono label" data-i18n="seed">Seed</span>
+        <textarea id="seed" rows="3" maxlength="600" data-i18n-attr="placeholder:seedPh" placeholder="A retired lighthouse keeper who still lights the lamp every night, even though the sea dried up years ago."></textarea>
       </label>
 
       <div class="field">
-        <span class="mono label" id="tone-label">Tone</span>
+        <span class="mono label" id="tone-label" data-i18n="tone">Tone</span>
         <div class="tones" role="radiogroup" aria-labelledby="tone-label">
-          <button class="chip active" role="radio" aria-checked="true" data-tone="cozy">Cozy</button>
-          <button class="chip" role="radio" aria-checked="false" data-tone="eerie">Eerie</button>
-          <button class="chip" role="radio" aria-checked="false" data-tone="heroic">Heroic</button>
-          <button class="chip" role="radio" aria-checked="false" data-tone="comedic">Comedic</button>
+          <button class="chip active" role="radio" aria-checked="true" data-tone="cozy" data-i18n="cozy">Cozy</button>
+          <button class="chip" role="radio" aria-checked="false" data-tone="eerie" data-i18n="eerie">Eerie</button>
+          <button class="chip" role="radio" aria-checked="false" data-tone="heroic" data-i18n="heroic">Heroic</button>
+          <button class="chip" role="radio" aria-checked="false" data-tone="comedic" data-i18n="comedic">Comedic</button>
         </div>
       </div>
 
       <details class="key-box" id="key-box">
-        <summary class="mono">Use your own Claude API key</summary>
+        <summary class="mono" data-i18n="keySum">Use your own Claude API key</summary>
         <label class="field">
-          <span class="sr-only">Anthropic API key</span>
+          <span class="sr-only" data-i18n="keyLabel">Anthropic API key</span>
           <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." />
         </label>
-        <p class="fine">Your key stays in this tab's memory and goes straight from your browser to Anthropic. It is never stored or sent anywhere else, and it's gone when you close the page. Each quest costs a few cents on your account.</p>
+        <p class="fine" data-i18n="keyFine">Your key stays in this tab's memory and goes straight from your browser to Anthropic. It is never stored or sent anywhere else, and it's gone when you close the page. Each quest costs a few cents on your account.</p>
       </details>
 
       <div class="actions">
-        <button class="btn primary" id="forge">Forge with Claude</button>
-        <button class="btn ghost" id="example">Show an example</button>
+        <button class="btn primary" id="forge" data-i18n="forge">Forge with Claude</button>
+        <button class="btn ghost" id="example" data-i18n="example">Show an example</button>
       </div>
       <p class="status mono" id="status" role="status" aria-live="polite"></p>
     </section>
@@ -62,28 +63,29 @@
     <section class="qf-out" id="out" hidden aria-live="polite">
       <article class="quest" id="quest"></article>
       <div class="out-actions">
-        <button class="btn ghost" id="copy-json">Copy JSON</button>
+        <button class="btn ghost" id="copy-json" data-i18n="copyJson">Copy JSON</button>
         <button class="btn ghost" id="toggle-json" aria-expanded="false">View JSON</button>
       </div>
       <pre class="json mono" id="json" hidden></pre>
     </section>
 
     <section class="qf-how">
-      <h2>How it works</h2>
+      <h2 data-i18n="howH">How it works</h2>
       <ul>
-        <li><b>Structured outputs.</b> The quest shape is a Zod schema passed to the Claude API as the output format, so every response is valid JSON in exactly that shape. No regex scraping, no "please answer in JSON".</li>
-        <li><b>Designer-first prompt.</b> The system prompt asks for quests that respect the player's time: a clear hook, objectives that vary in verb, and a choice with consequences you can feel.</li>
-        <li><b>Safe failure.</b> Typed SDK errors for bad keys and rate limits, a server-side fallback model if a request is declined, and a clear message instead of a broken page.</li>
-        <li><b>No backend.</b> A static page on GitHub Pages using the official Anthropic TypeScript SDK in the browser, with your own key.</li>
+        <li data-i18n="how1"><b>Structured outputs.</b> The quest shape is a Zod schema passed to the Claude API as the output format, so every response is valid JSON in exactly that shape. No regex scraping, no "please answer in JSON".</li>
+        <li data-i18n="how2"><b>Designer-first prompt.</b> The system prompt asks for quests that respect the player's time: a clear hook, objectives that vary in verb, and a choice with consequences you can feel.</li>
+        <li data-i18n="how3"><b>Safe failure.</b> Typed SDK errors for bad keys and rate limits, a server-side fallback model if a request is declined, and a clear message instead of a broken page.</li>
+        <li data-i18n="how4"><b>No backend.</b> A static page on GitHub Pages using the official Anthropic TypeScript SDK in the browser, with your own key.</li>
       </ul>
     </section>
   </main>
 
   <footer class="footer mono">
-    <span>Built by Armin Karimi Birgani with the Claude API</span>
-    <a href="../../">back to portfolio ↑</a>
+    <span data-i18n="footer">Built by Armin Karimi Birgani with the Claude API</span>
+    <a href="../../" data-i18n="back">back to portfolio ↑</a>
   </footer>
 
+  <script src="../../i18n.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
