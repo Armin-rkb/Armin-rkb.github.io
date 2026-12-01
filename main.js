@@ -138,22 +138,31 @@
 
   /* ---------- Wavy rainbow underline under the name: flat at the start, bigger waves toward the end, flowing ---------- */
   const wave = $(".name-wave path");
-  function wavePath(phase) {
+  // waveBoost: 0 normally; the Konami code sets it to 1 and it eases back to 0
+  let waveBoost = 0, wavePhase = 0;
+  function wavePath(phase, boost = 0) {
     const W = 400, mid = 12, lam = 34;
     let d = "";
     for (let x = 0; x <= W; x += 2) {
-      const amp = 9 * Math.pow(x / W, 1.8);
+      // normal: flat at the start, wavier toward the end; boosted: big waves all along the line
+      const amp = 9 * Math.pow(x / W, 1.8) * (1 + boost * 0.6) + boost * 7;
       d += `${x ? " L" : "M"}${x},${(mid + amp * Math.sin((2 * Math.PI * x) / lam - phase)).toFixed(2)}`;
     }
     return d;
   }
   wave.setAttribute("d", wavePath(0));
   if (!reduced) {
-    const t0 = performance.now();
+    let last = performance.now();
     (function flow(t) {
-      if (heroVisible && !document.hidden) wave.setAttribute("d", wavePath(((t - t0) / 1000) * 3.2));
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      if (heroVisible && !document.hidden) {
+        wavePhase += dt * (3.2 + waveBoost * 22);     // speeds up with the warp
+        waveBoost = Math.max(0, waveBoost - dt * 0.45); // and settles back in about two seconds
+        wave.setAttribute("d", wavePath(wavePhase, waveBoost * waveBoost * (3 - 2 * waveBoost)));
+      }
       requestAnimationFrame(flow);
-    })(t0);
+    })(last);
   }
 
   /* ---------- Typed role line ---------- */
@@ -380,7 +389,7 @@
   addEventListener("keydown", (e) => {
     pos = e.key.toLowerCase() === code[pos].toLowerCase() ? pos + 1 : (e.key === code[0] ? 1 : 0);
     if (pos === code.length) {
-      pos = 0; warp = 40;
+      pos = 0; warp = 40; waveBoost = 1;
       document.body.classList.add("warp");
       setTimeout(() => document.body.classList.remove("warp"), 1600);
       scrollTo({ top: 0 }); showToast(S().konami);
