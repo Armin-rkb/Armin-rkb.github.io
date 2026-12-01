@@ -254,7 +254,7 @@
   /* ---------- Skills ---------- */
   const renderSkills = () => {
     $("#skills").innerHTML = SKILLS.map((g) =>
-      `<div class="skill-group${g.items.length > 6 ? " wide" : ""}"><h4>${g[lang]}</h4><ul>${g.items.map((s, i) => `<li style="--d:${i * 0.06}s">${L(s)}</li>`).join("")}</ul></div>`).join("");
+      `<div class="skill-group" style="--n:${g.items.reduce((sum, it) => sum + L(it).length + 6, 0)}"><h4>${g[lang]}</h4><ul>${g.items.map((s, i) => `<li style="--d:${i * 0.06}s">${L(s)}</li>`).join("")}</ul></div>`).join("");
   };
   renderSkills();
 

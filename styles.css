@@ -441,9 +441,15 @@ main { overflow-x: clip; }
 .contact, .splats { cursor: crosshair; }
 .contact a, .contact button { cursor: pointer; }
 
-/* Skills: tidy two-column grid; long groups span the full width */
-.skills { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-.skill-group.wide { grid-column: 1 / -1; }
+/* Skills: groups flow side by side at their natural width and every row stretches to fill it,
+   so there are no empty corners whatever the number of skills per group */
+.about .skills { grid-column: 1 / -1; margin-top: clamp(8px, 2vw, 24px); }
+.skills { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; }
+/* a group's share of the row follows how much text its skills hold */
+.skill-group { flex: var(--n, 40) 1 calc(var(--n, 40) * 5.4px); min-width: min(100%, 230px); }
+/* chips stretch to fill each line, so no ragged empty space inside a box */
+.skill-group ul { align-content: flex-start; }
+.skill-group li { flex: 1 1 auto; text-align: center; }
 
 @media (max-width: 820px) {
   .timeline { padding-left: 48px; }
@@ -452,9 +458,7 @@ main { overflow-x: clip; }
   .timeline li > div { margin-left: -12px; padding: 12px; }
   .now { margin: 6px 0 0; display: flex; width: max-content; }
 }
-@media (max-width: 600px) {
-  .skills { grid-template-columns: 1fr; }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .band .track, .blobs span, .stickers li, .now::before { animation: none !important; }
   .color-zone { --open: 1 !important; }
