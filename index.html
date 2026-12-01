@@ -32,7 +32,7 @@
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#contact" class="pill" data-i18n="nav.contact">Contact</a>
       </nav>
-      <button class="lang-btn mono" type="button" aria-label="Nederlands / English"><span data-l="en">EN</span><span data-l="nl">NL</span></button>
+      <button class="lang-btn mono" type="button" aria-label="Nederlands / English"><span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span class="knob" aria-hidden="true"></span><span data-l="en">EN</span><span data-l="nl">NL</span></button>
       <button class="menu-btn" aria-label="Open menu" data-i18n-attr="aria-label:a.menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -41,6 +41,7 @@
     <!-- HERO -->
     <section class="hero">
       <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="horizon" aria-hidden="true"></div>
       <div class="hero-inner">
         <p class="eyebrow mono reveal" data-i18n="hero.eyebrow">// player one has entered the game</p>
         <h1 class="hero-title">
@@ -66,21 +67,22 @@
 
     <!-- EXPERIENCE -->
     <section id="experience" class="section">
+      <span class="bigword" aria-hidden="true" data-i18n="ghost.exp">EXPERIENCE</span>
       <header class="section-head reveal">
         <p class="mono kicker" data-i18n="exp.kicker">01 — Experience</p>
         <h2 data-i18n="exp.title">Where I've worked</h2>
       </header>
-      <ol class="timeline">
+      <ol class="timeline" reversed>
         <li class="reveal">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true">7</span>
           <div>
-            <h3>NewCompliance</h3>
+            <h3>NewCompliance <span class="now mono" data-i18n="now">now playing</span></h3>
             <p class="meta mono" data-i18n="exp.nc.meta">Technical Application Specialist · Current</p>
             <p data-i18n="exp.nc.body">Working on <a href="https://newcompliance.com/" target="_blank" rel="noopener">ACTiQ</a>, a platform that connects hospital systems through standards like HL7 FHIR so clinical staff can simplify communication and workflows. I configure the platform for each hospital, solve technical issues and turn what care teams need into working setups.</p>
           </div>
         </li>
         <li class="reveal">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true">6</span>
           <div>
             <h3>Hulan</h3>
             <p class="meta mono" data-i18n="exp.hulan.meta">Full Stack Developer · 2025</p>
@@ -88,7 +90,7 @@
           </div>
         </li>
         <li class="reveal">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true">5</span>
           <div>
             <h3>Paladin Studios</h3>
             <p class="meta mono" data-i18n="exp.paladin.meta">Junior Gameplay Programmer · ~1.5 years</p>
@@ -96,7 +98,7 @@
           </div>
         </li>
         <li class="reveal">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true">4</span>
           <div>
             <h3>Vertigo Studios Amsterdam</h3>
             <p class="meta mono" data-i18n="exp.vertigo.meta">VR Programmer · Internship</p>
@@ -104,7 +106,7 @@
           </div>
         </li>
         <li class="reveal">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true">3</span>
           <div>
             <h3>Cyborn</h3>
             <p class="meta mono" data-i18n="exp.cyborn.meta">VR Gameplay Programmer · Internship</p>
@@ -112,7 +114,7 @@
           </div>
         </li>
         <li class="reveal">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true">2</span>
           <div>
             <h3>Azerion &amp; GamePoint</h3>
             <p class="meta mono" data-i18n="exp.azerion.meta">Game Programmer · Internships</p>
@@ -120,7 +122,7 @@
           </div>
         </li>
         <li class="reveal">
-          <span class="dot"></span>
+          <span class="dot" aria-hidden="true">1</span>
           <div>
             <h3>Breda University of Applied Sciences</h3>
             <p class="meta mono" data-i18n="exp.buas.meta">Game Development · Graduated</p>
@@ -130,8 +132,15 @@
       </ol>
     </section>
 
+    <!-- a tilted band of what I make, between Experience and Projects -->
+    <div class="bands" aria-hidden="true">
+      <div class="band band-a"><div class="track" data-i18n="band.a">GAMES ✦ VR ✦ SERIOUS GAMES ✦ AI TOOLS ✦ PROTOTYPES ✦ LEVEL DESIGN ✦ INTERACTIVE PLAY ✦</div></div>
+      <div class="band band-b"><div class="track">UNITY ✦ UNREAL ✦ C++ ✦ C# ✦ REACT ✦ CLAUDE ✦ TYPESCRIPT ✦ PHASER ✦</div></div>
+    </div>
+
     <!-- PROJECTS -->
     <section id="projects" class="section">
+      <span class="bigword" aria-hidden="true" data-i18n="ghost.proj">PROJECTS</span>
       <header class="section-head reveal">
         <p class="mono kicker" data-i18n="proj.kicker">02 — Projects</p>
         <h2 data-i18n="proj.title">Things I've built</h2>
@@ -191,12 +200,16 @@
       </div>
     </section>
     </div>
+    <div class="drips" aria-hidden="true"></div>
 
     <!-- CONTACT -->
     <section id="contact" class="section contact">
+      <div class="splats" aria-hidden="true"></div>
+      <span class="bigword" aria-hidden="true" data-i18n="ghost.contact">CONTACT</span>
       <p class="mono kicker reveal" data-i18n="contact.kicker">04 — Contact</p>
       <h2 class="big reveal" data-i18n="contact.title">Let's make<br /><span class="grad">something fun.</span></h2>
       <p class="reveal" data-i18n="contact.sub">Say hi in English or Dutch.</p>
+      <p class="splat-hint mono reveal" data-i18n="splat.hint">psst: click anywhere around here to splat some paint</p>
       <div class="contact-row reveal">
         <button class="btn primary copy" data-email="armin.rkb@gmail.com">
           <span class="copy-label">armin.rkb@gmail.com</span>

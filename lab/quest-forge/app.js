@@ -135,11 +135,14 @@ function applyLang() {
     }
   });
   $$(".lang-btn [data-l]").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
+  $(".lang-btn").dataset.lang = lang;
   toggleBtn.textContent = jsonEl.hidden ? S().viewJson : S().hideJson;
 }
 applyLang();
 
-$(".lang-btn").addEventListener("click", () => {
+$(".lang-btn").addEventListener("click", (e) => {
+  const btn = e.currentTarget;
+  btn.classList.remove("flip"); void btn.offsetWidth; btn.classList.add("flip");
   lang = lang === "nl" ? "en" : "nl";
   try { localStorage.setItem("lang", lang); } catch {}
   applyLang();

@@ -91,6 +91,13 @@ window.NL = {
   "st.ai": "AI-bouwer",
   "st.gamer": "Gamer",
 
+  "ghost.exp": "ERVARING",
+  "ghost.proj": "PROJECTEN",
+  "ghost.contact": "CONTACT",
+  now: "nu aan het spelen",
+  "band.a": "GAMES ✦ VR ✦ SERIOUS GAMES ✦ AI-TOOLS ✦ PROTOTYPES ✦ LEVEL DESIGN ✦ INTERACTIEVE SPEELERVARINGEN ✦",
+  "splat.hint": "psst: klik hier ergens om verf te spetteren",
+
   "pal.label": "palet uit deze foto · tik om te herschilderen",
   "pal.pink": "Shirtroze",
   "pal.mint": "Vestmint",

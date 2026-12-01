@@ -28,6 +28,15 @@
     desc._en ??= desc.content;
     desc.content = lang === "nl" ? NL["meta.desc"] : desc._en;
     $$(".lang-btn [data-l]").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
+    $(".lang-btn").dataset.lang = lang;
+    fillBands();
+  }
+  // marquee bands: applyStatic leaves one copy of the text; repeat it so the loop is seamless
+  function fillBands() {
+    $$(".band .track").forEach((t) => {
+      const unit = t.dataset.i18n ? t.innerHTML : (t._unit ??= t.innerHTML);
+      t.innerHTML = Array(4).fill(`<span>${unit}&nbsp;</span>`).join("");
+    });
   }
   // "a man of many colors": every letter gets its own colour from the photo's palette
   const TAG_COLORS = ["#e0457b", "#1f9e62", "#e39b12", "#3b74c4", "#d4652a", "#8a5cd6", "#14a39a"];
@@ -244,7 +253,7 @@
   /* ---------- Skills ---------- */
   const renderSkills = () => {
     $("#skills").innerHTML = SKILLS.map((g) =>
-      `<div class="skill-group"><h4>${g[lang]}</h4><ul>${g.items.map((s, i) => `<li style="--d:${i * 0.06}s">${L(s)}</li>`).join("")}</ul></div>`).join("");
+      `<div class="skill-group${g.items.length > 6 ? " wide" : ""}"><h4>${g[lang]}</h4><ul>${g.items.map((s, i) => `<li style="--d:${i * 0.06}s">${L(s)}</li>`).join("")}</ul></div>`).join("");
   };
   renderSkills();
 
@@ -272,11 +281,23 @@
 
   /* ---------- Scroll: progress bar, nav state, timeline fill, active link ---------- */
   const nav = $(".nav"), bar = $(".progress"), timeline = $(".timeline");
+  const hero = $(".hero"), ghosts = $$(".bigword"), zoneEl = $(".color-zone");
   const sections = $$("main section[id]");
   function onScroll() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     nav.classList.toggle("scrolled", y > 30);
+    if (!reduced) {
+      if (y < innerHeight * 1.5) hero.style.setProperty("--sy", y);
+      ghosts.forEach((g, k) => {
+        const r = g.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        g.style.setProperty("--shift", ((r.top - innerHeight / 2) * (k % 2 ? 0.35 : -0.35)).toFixed(1));
+      });
+      const zr = zoneEl.getBoundingClientRect();
+      const open = Math.max(0, Math.min(1, (innerHeight - zr.top) / (innerHeight * 0.75)));
+      zoneEl.style.setProperty("--open", open.toFixed(3));
+    }
     targetSpeed = 0.6 + Math.min(y / 200, 6);
     const tr = timeline.getBoundingClientRect();
     timeline.style.setProperty("--fill", Math.max(0, Math.min(1, (innerHeight * 0.7 - tr.top) / tr.height)));
@@ -332,6 +353,55 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------- Paint drips from the About room into Contact ---------- */
+  const PAINT = ["#f6bfd2", "#b5e6c0", "#3fae5a", "#f4e1c6", "#9fe0d0", "#d9804a", "#f5b52e", "#4f86c6"];
+  const drips = $(".drips");
+  const DRIPS = [[7, 18, 70], [13, 26, 150], [21, 14, 56], [30, 30, 190], [41, 18, 96], [52, 24, 130], [61, 14, 64], [70, 32, 210], [80, 20, 110], [89, 16, 78]];
+  drips.innerHTML = DRIPS.map(([x, w, h], k) =>
+    `<span style="--x:${x}%;--w:${w}px;--h:${h}px;--c:${PAINT[(k * 3) % PAINT.length]};--d:${(k % 5) * 0.12}s"></span>`).join("");
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { drips.classList.add("in"); o.disconnect(); } }, { rootMargin: "0px 0px -15% 0px" }).observe(drips);
+
+  /* ---------- Contact: click anywhere to splat paint ---------- */
+  const splats = $(".splats"), contact = $("#contact");
+  function blobPath(n = 22) {
+    const pts = Array.from({ length: n }, (_, k) => {
+      const a = (k / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+      const r = k % 2 ? 26 + Math.random() * 8 : 38 + Math.random() * (Math.random() < 0.25 ? 26 : 12);
+      return [50 + Math.cos(a) * r, 50 + Math.sin(a) * r];
+    });
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = `M${mid(pts[n - 1], pts[0]).join(",")}`;
+    pts.forEach((p, k) => { d += ` Q${p.join(",")} ${mid(p, pts[(k + 1) % n]).join(",")}`; });
+    return d + "Z";
+  }
+  function splat(x, y, size = 90 + Math.random() * 110) {
+    const el = document.createElement("div");
+    el.className = "splat";
+    el.style.cssText = `left:${x}px;top:${y}px;--size:${size}px;--c:${PAINT[(Math.random() * PAINT.length) | 0]};--rot:${(Math.random() * 360) | 0}deg`;
+    const drops = Array.from({ length: 4 + ((Math.random() * 4) | 0) }, () => {
+      const a = Math.random() * Math.PI * 2, r = 58 + Math.random() * 26;
+      return `<circle cx="${50 + Math.cos(a) * r}" cy="${50 + Math.sin(a) * r}" r="${2 + Math.random() * 5}" fill="currentColor"/>`;
+    }).join("");
+    el.innerHTML = `<svg viewBox="0 0 100 100"><path d="${blobPath()}" fill="currentColor"/>${drops}</svg>`;
+    splats.appendChild(el);
+    while (splats.children.length > 40) splats.firstChild.remove();
+    setTimeout(() => el.classList.add("fade"), 7000);
+    setTimeout(() => el.remove(), 8400);
+  }
+  contact.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
+    const r = contact.getBoundingClientRect();
+    splat(e.clientX - r.left, e.clientY - r.top);
+  });
+  // a few splats land on their own the first time Contact comes into view
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    const r = contact.getBoundingClientRect();
+    [[0.14, 0.3], [0.86, 0.42], [0.22, 0.78], [0.8, 0.82]].forEach(([fx, fy], k) =>
+      setTimeout(() => splat(r.width * fx, r.height * fy, 120 + k * 20), 250 + k * 260));
+  }, { threshold: 0.35 }).observe(contact);
+
   /* ---------- Palette swatches: repaint the About room ---------- */
   const zone = $(".color-zone");
   $$(".swatches button").forEach((sw) => sw.addEventListener("click", async () => {
@@ -343,7 +413,9 @@
   }));
 
   /* ---------- EN / NL switch ---------- */
-  $(".lang-btn").addEventListener("click", () => {
+  $(".lang-btn").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    btn.classList.remove("flip"); void btn.offsetWidth; btn.classList.add("flip");
     lang = lang === "nl" ? "en" : "nl";
     try { localStorage.setItem("lang", lang); } catch {}
     if (modal.open) modal.close();
