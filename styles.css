@@ -374,7 +374,8 @@ main { overflow-x: clip; }
 
 /* Experience: a level path. Newest job is the highest level */
 .timeline { padding-left: 56px; }
-.timeline::before, .timeline::after { left: 15px; top: 16px; }
+.timeline::before, .timeline::after { left: 15px; top: 16px; z-index: 0; }
+.timeline li { z-index: 1; }
 .timeline::after { height: calc(var(--fill, 0) * (100% - 32px)); }
 .timeline li { padding-bottom: 18px; }
 .timeline li > div { padding: 16px 20px; margin-left: -20px; border-radius: 16px; border: 1px solid transparent; transition: background .3s, border-color .3s, transform .4s var(--ease); }
@@ -389,8 +390,12 @@ main { overflow-x: clip; }
 .timeline li:nth-child(5n + 4) .dot { --dc: var(--amber); }
 .timeline li:nth-child(5n + 5) .dot { --dc: #b18cff; }
 .timeline li:hover .dot { background: var(--dc); color: var(--bg); transform: scale(1.15) rotate(-8deg); }
-.timeline li.reveal { transform: translateX(-36px); }
-.timeline li.reveal.in { transform: none; }
+.timeline li.reveal { opacity: 1; transform: none; }
+.timeline li.reveal > div { opacity: 0; transform: translateX(-36px); transition: opacity .9s var(--ease), transform .9s var(--ease), background .3s, border-color .3s; transition-delay: var(--d, 0s); }
+.timeline li.reveal.in > div { opacity: 1; transform: none; }
+.timeline li.reveal .dot { scale: .3; transition: scale .5s cubic-bezier(.3, 1.8, .5, 1), background .3s, color .3s, transform .4s var(--ease); transition-delay: var(--d, 0s); }
+.timeline li.reveal.in .dot { scale: 1; }
+.timeline li.reveal.in:hover > div { transform: translateX(6px); transition-delay: 0s; }
 .now {
   display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; margin-left: 8px;
   font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
@@ -463,7 +468,8 @@ main { overflow-x: clip; }
   .band .track, .blobs span, .stickers li, .now::before { animation: none !important; }
   .color-zone { --open: 1 !important; }
   .drips span { transform: scaleY(1); }
-  .timeline li.reveal { transform: none; }
+  .timeline li.reveal > div { opacity: 1; transform: none; }
+  .timeline li.reveal .dot { scale: 1; }
 }
 @media (max-width: 600px) {
   .m-thumbs { left: 10px; bottom: 10px; gap: 6px; }
