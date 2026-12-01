@@ -75,7 +75,7 @@ window.NL = {
   "footer.top": "terug naar boven ↑",
   "modal.did": "Wat ik deed",
 
-  "a.top": "Terug naar boven",
+  "a.top": " Terug naar boven",
   "a.menu": "Menu openen",
   "a.scroll": "Naar beneden scrollen",
   "a.filter": "Projecten filteren",

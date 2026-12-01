@@ -1,6 +1,7 @@
 // All portfolio content lives here, so adding a project is one new entry.
 // kind: "studio" | "university" | "personal"
-// video: a YouTube id (thumbnail and player come from it), or image: a file in assets/
+// video: a YouTube id (thumbnail and player come from it), or image: a .webp in assets/
+// (a 640px copy in assets/thumbs/ with the same name is used for the card and gallery buttons)
 // gallery: optional extra images shown in the detail view
 // link: { href, label } for the store or itch page (optional text overrides the button label)
 // Dutch text for a project lives in PROJECTS_NL below, keyed by the English title.
@@ -13,8 +14,8 @@ window.PROJECTS = [
     role: "Game designer, lead and developer",
     genre: "Sensory painting game",
     platform: "Pillo Play (pressure-sensing cushion)",
-    image: "assets/paint-splatters.jpg",
-    gallery: ["assets/paint-splatters.jpg", "assets/paint-splatters-house.jpg"],
+    image: "assets/paint-splatters.webp",
+    gallery: ["assets/paint-splatters.webp", "assets/paint-splatters-house.webp"],
     link: { href: "https://pillo.nl/de-games/", label: "Pillo", text: "See it on pillo.nl ↗" },
     points: [
       "Came up with, designed and led the game from concept to release",
@@ -46,7 +47,7 @@ window.PROJECTS = [
     platform: "Demo project",
     engine: "Unity",
     language: "C#",
-    image: "assets/wayward-shoals.jpg",
+    image: "assets/wayward-shoals.webp",
     points: ["Race challenges", "Extending and refactoring mechanics", "Bug fixes and maintenance"],
   },
   {
@@ -148,13 +149,13 @@ window.PROJECTS = [
     language: "C#",
     team: "Solo, with Claude Code",
     status: "In development, playable end to end",
-    image: "assets/redodungeon-forest.jpg",
+    image: "assets/redodungeon-forest.webp",
     gallery: [
-      "assets/redodungeon-forest.jpg",
-      "assets/redodungeon-chapel.jpg",
-      "assets/redodungeon-captain.jpg",
-      "assets/redodungeon-lobby.jpg",
-      "assets/redodungeon-splitscreen.jpg",
+      "assets/redodungeon-forest.webp",
+      "assets/redodungeon-chapel.webp",
+      "assets/redodungeon-captain.webp",
+      "assets/redodungeon-lobby.webp",
+      "assets/redodungeon-splitscreen.webp",
     ],
     points: [
       "A harsh, Souls-style free-for-all for up to 8 players, humans and bots: level up on souls, then win by being the last one standing, finishing the ritual or escaping before the land collapses",

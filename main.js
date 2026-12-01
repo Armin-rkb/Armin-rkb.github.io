@@ -45,9 +45,8 @@
     const tag = $(".tag");
     if (!tag) return;
     const text = tag.textContent;
-    tag.setAttribute("aria-label", text);
     let k = 0;
-    tag.innerHTML = text.split(" ").map((word) => `<span class="word" aria-hidden="true">${[...word].map((ch) =>
+    tag.innerHTML = `<span class="sr-only">${text}</span>` + text.split(" ").map((word) => `<span class="word" aria-hidden="true">${[...word].map((ch) =>
       `<span class="lt" style="color:${TAG_COLORS[k++ % TAG_COLORS.length]}">${ch}</span>`).join("")}</span>`).join(" ");
   }
   applyStatic();
@@ -113,8 +112,11 @@
   let delay = 0.15;
   $$(".split").forEach((el) => {
     const text = el.textContent;
-    el.setAttribute("aria-label", text);
     el.textContent = "";
+    const plain = document.createElement("span");
+    plain.className = "sr-only";
+    plain.textContent = text;
+    el.appendChild(plain);
     for (const ch of text) {
       const span = document.createElement("span");
       span.className = "ch";
@@ -136,7 +138,12 @@
   /* ---------- Typed role line ---------- */
   const typed = $(".typed");
   let r = 0, i = 0, del = false;
-  const resetTyped = () => { r = 0; i = 0; del = false; if (reduced) typed.textContent = S().roles[0]; };
+  const sizeRole = () => {
+    const longest = S().roles.reduce((a, b) => (b.length > a.length ? b : a));
+    $(".role-size").textContent = `${$("[data-i18n='hero.role']").textContent} ${longest}_`;
+  };
+  const resetTyped = () => { r = 0; i = 0; del = false; sizeRole(); if (reduced) typed.textContent = S().roles[0]; };
+  sizeRole();
   if (reduced) resetTyped();
   else {
     (function tick() {
@@ -152,7 +159,8 @@
 
   /* ---------- Projects ---------- */
   const grid = $("#grid");
-  const thumbOf = (p) => (p.video ? `https://i.ytimg.com/vi/${p.video}/hqdefault.jpg` : p.image);
+  const small = (src) => src.replace("assets/", "assets/thumbs/");
+  const thumbOf = (p) => (p.video ? `https://i.ytimg.com/vi/${p.video}/hqdefault.jpg` : small(p.image));
   let filter = "all";
   function renderProjects(revealNow = false) {
     grid.replaceChildren();
@@ -162,15 +170,14 @@
       card.dataset.kind = p.kind;
       card.dataset.idx = idx;
       card.style.setProperty("--d", revealNow ? "0s" : `${(idx % 3) * 0.08}s`);
-      card.setAttribute("aria-label", `${T(p, "title")}: ${S().openDetails}`);
       card.innerHTML = `
         <div class="thumb">
-          <img src="${thumbOf(p)}" alt="" loading="lazy" />
+          <img src="${thumbOf(p)}" alt="" loading="lazy" decoding="async" width="640" height="360" />
           <span class="badge">${S().kind[p.kind]}</span>
           ${p.video ? '<span class="play" aria-hidden="true"></span>' : ""}
         </div>
         <div class="card-body">
-          <h3>${T(p, "title")}</h3>
+          <h3>${T(p, "title")}<span class="sr-only">, ${S().openDetails}</span></h3>
           <p class="sub">${p.company ? p.company + " · " : ""}${T(p, "genre")}</p>
           <div class="tags">${[T(p, "engine"), p.language].filter(Boolean).map((t) => `<span>${t}</span>`).join("")}${T(p, "time") ? `<span>${T(p, "time")}</span>` : ""}</div>
         </div>`;
@@ -224,7 +231,7 @@
     } else {
       const imgs = p.gallery || [p.image];
       media.innerHTML = `<img class="m-main" src="${imgs[0]}" alt="${S().imageOf(title, 1)}" />` + (imgs.length > 1
-        ? `<div class="m-thumbs">${imgs.map((src, i) => `<button class="${i ? "" : "on"}" data-src="${src}" aria-label="${S().imageOf(title, i + 1)}"><img src="${src}" alt="" /></button>`).join("")}</div>`
+        ? `<div class="m-thumbs">${imgs.map((src, i) => `<button class="${i ? "" : "on"}" data-src="${src}" aria-label="${S().imageOf(title, i + 1)}"><img src="${small(src)}" alt="" loading="lazy" /></button>`).join("")}</div>`
         : "");
     }
     $(".m-kind", modal).textContent = S().kindLong[p.kind];
@@ -254,7 +261,7 @@
   /* ---------- Skills ---------- */
   const renderSkills = () => {
     $("#skills").innerHTML = SKILLS.map((g) =>
-      `<div class="skill-group" style="--n:${g.items.reduce((sum, it) => sum + L(it).length + 6, 0)}"><h4>${g[lang]}</h4><ul>${g.items.map((s, i) => `<li style="--d:${i * 0.06}s">${L(s)}</li>`).join("")}</ul></div>`).join("");
+      `<div class="skill-group" style="--n:${g.items.reduce((sum, it) => sum + L(it).length + 6, 0)}"><h3>${g[lang]}</h3><ul>${g.items.map((s, i) => `<li style="--d:${i * 0.06}s">${L(s)}</li>`).join("")}</ul></div>`).join("");
   };
   renderSkills();
 
@@ -285,28 +292,36 @@
   const hero = $(".hero"), ghosts = $$(".bigword"), zoneEl = $(".color-zone");
   const sections = $$("main section[id]");
   function onScroll() {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, vh = innerHeight;
+    // read everything first
+    const tr = timeline.getBoundingClientRect();
+    const ghostRects = reduced ? [] : ghosts.map((g) => g.parentElement.getBoundingClientRect());
+    const zr = reduced ? null : zoneEl.getBoundingClientRect();
+    let current = "";
+    for (const s of sections) if (s.getBoundingClientRect().top < vh * 0.4) current = s.id;
+    // then write
     bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     nav.classList.toggle("scrolled", y > 30);
-    if (!reduced) {
-      if (y < innerHeight * 1.5) hero.style.setProperty("--sy", y);
-      ghosts.forEach((g, k) => {
-        const r = g.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        g.style.setProperty("--shift", ((r.top - innerHeight / 2) * (k % 2 ? 0.35 : -0.35)).toFixed(1));
-      });
-      const zr = zoneEl.getBoundingClientRect();
-      const open = Math.max(0, Math.min(1, (innerHeight - zr.top) / (innerHeight * 0.75)));
-      zoneEl.style.setProperty("--open", open.toFixed(3));
-    }
     targetSpeed = 0.6 + Math.min(y / 200, 6);
-    const tr = timeline.getBoundingClientRect();
-    timeline.style.setProperty("--fill", Math.max(0, Math.min(1, (innerHeight * 0.7 - tr.top) / tr.height)));
-    let current = "";
-    for (const s of sections) if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s.id;
-    $$(".links a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+    timeline.style.setProperty("--fill", Math.max(0, Math.min(1, (vh * 0.7 - tr.top) / tr.height)));
+    if (!reduced) {
+      if (y < vh * 1.5) hero.style.setProperty("--sy", y);
+      ghosts.forEach((g, k) => {
+        const r = ghostRects[k];
+        if (r.bottom < 0 || r.top > vh) return;
+        g.style.setProperty("--shift", ((r.top - vh / 2) * (k % 2 ? 0.35 : -0.35)).toFixed(1));
+      });
+      zoneEl.style.setProperty("--open", Math.max(0, Math.min(1, (vh - zr.top) / (vh * 0.75))).toFixed(3));
+    }
+    if (current !== onScroll.last) {
+      onScroll.last = current;
+      $$(".links a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+    }
   }
-  addEventListener("scroll", onScroll, { passive: true });
+  let scrollQueued = false;
+  const queueScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; onScroll(); }); } };
+  addEventListener("scroll", queueScroll, { passive: true });
+  addEventListener("resize", queueScroll);
   onScroll();
 
   /* ---------- Mobile menu ---------- */
