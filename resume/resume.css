@@ -1,0 +1,92 @@
+/* Resume: one A4 page in the portfolio's style. Dark sidebar like the site, a light main column that prints well. */
+:root {
+  --bg: #07060d; --bg-2: #0f0d1a; --card: #14111f; --line: #2a2540; --text: #ece9f6; --muted: #a9a3c2;
+  --mint: #7ef2c4; --pink: #ff8fc8; --amber: #ffb35c; --blue: #6fa8ff; --lilac: #b18cff;
+  --grad: linear-gradient(100deg, var(--mint), var(--blue) 45%, var(--pink) 75%, var(--amber));
+  --paper: #fffaf3; --ink: #1f1630; --ink-2: #4a4060; --rule: #e8dfd2;
+  --pk: #f6bfd2; --mt: #b5e6c0; --yl: #f5b52e; --bl: #4f86c6;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html { background: #2b2838; }
+body { margin: 0; font: 400 10.2px/1.5 "Space Grotesk", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+.page {
+  width: 210mm; height: 297mm; margin: 24px auto; overflow: hidden;
+  display: grid; grid-template-columns: 66mm 1fr; background: var(--paper);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+@media print { .page { margin: 0; box-shadow: none; } html { background: none; } }
+
+/* ---------------- sidebar ---------------- */
+.side {
+  background: radial-gradient(60mm 50mm at 0% 0%, rgba(126, 242, 196, .12), transparent 70%),
+              radial-gradient(60mm 60mm at 100% 100%, rgba(255, 143, 200, .10), transparent 70%), var(--bg);
+  color: var(--text); padding: 11mm 7.5mm 9mm; display: flex; flex-direction: column; gap: 5.2mm;
+}
+.photo {
+  width: 37mm; aspect-ratio: 4/5; margin: 0 auto 3mm; border-radius: 4mm; overflow: hidden; transform: rotate(-2deg);
+  border: 2px solid var(--text);
+  box-shadow: 1.6mm 1.6mm 0 var(--mt), 3.2mm 3.2mm 0 var(--pk), 4.8mm 4.8mm 0 var(--yl), 6.4mm 6.4mm 0 var(--bl);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; display: block; }
+.side h2 { font: 600 7.6px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .14em; color: var(--mint); margin: 0 0 1.6mm; }
+.side section { display: flex; flex-direction: column; }
+#skills h2:not(:first-child) { margin-top: 3mm; }
+.contact li { font-size: 9.4px; line-height: 1.75; color: var(--text); word-break: break-word; }
+.contact a { border-bottom: 1px solid rgba(126, 242, 196, .35); }
+.chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.chips li { font-size: 8.4px; line-height: 1; padding: 1.15mm 2.2mm; border-radius: 99px; border: 1px solid var(--cc); color: var(--text); background: color-mix(in srgb, var(--cc) 14%, transparent); }
+.chips.c0 { --cc: var(--pink); } .chips.c1 { --cc: var(--mint); } .chips.c2 { --cc: var(--amber); }
+.chips.c3 { --cc: var(--blue); } .chips.c4 { --cc: var(--lilac); }
+.plain li { font-size: 9.4px; line-height: 1.7; color: var(--text); }
+.interests { font-size: 9.2px; line-height: 1.55; color: var(--muted); }
+
+/* ---------------- main column ---------------- */
+.main { padding: 11mm 11mm 9mm 10mm; display: flex; flex-direction: column; gap: 5mm; }
+.kicker { font-size: 8.4px; color: #0d7f55; margin-bottom: 1mm; }
+h1 { font: 700 30px/1.02 "Space Grotesk", sans-serif; letter-spacing: -.03em; color: var(--ink); padding-bottom: 1mm; }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; }
+.role { font: 600 12px "Space Grotesk", sans-serif; color: var(--ink-2); margin: .6mm 0 2.4mm; }
+.profile { font-size: 9.8px; line-height: 1.55; color: var(--ink-2); padding: 2.6mm 3.4mm; border-radius: 3mm; background: rgba(245, 181, 46, .10); border: 1px solid rgba(245, 181, 46, .35); }
+
+.sec { display: flex; align-items: baseline; gap: 2.4mm; font: 700 13px "Space Grotesk", sans-serif; letter-spacing: -.01em; color: var(--ink); padding-bottom: 1.4mm; margin-bottom: 2.4mm; border-bottom: 1.5px solid var(--ink); }
+.sec .mono { font-size: 8.4px; font-weight: 600; color: #0d7f55; }
+
+/* jobs as a level path, newest highest, like the website */
+.jobs { position: relative; padding-left: 8.5mm; display: flex; flex-direction: column; gap: 2.5mm; }
+.jobs::before { content: ""; position: absolute; left: 2.7mm; top: 2mm; bottom: 2mm; width: 1.5px; background: linear-gradient(var(--mint), var(--blue), var(--pink), var(--amber), var(--lilac)); }
+.job { position: relative; }
+.lvl {
+  --c: var(--mint); position: absolute; left: -8.5mm; top: 0; width: 5.6mm; height: 5.6mm; border-radius: 50%;
+  display: grid; place-items: center; font: 700 8px "JetBrains Mono", monospace; color: var(--ink);
+  background: var(--paper); border: 1.5px solid var(--c); box-shadow: 0 0 0 1.2mm var(--paper);
+}
+.lvl[style*="--k:1"] { --c: var(--blue); } .lvl[style*="--k:2"] { --c: var(--pink); } .lvl[style*="--k:3"] { --c: var(--amber); }
+.lvl[style*="--k:4"] { --c: var(--lilac); } .lvl[style*="--k:5"] { --c: var(--mint); }
+.job.now .lvl { background: var(--mint); border-color: var(--mint); }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.job h3, .edu h3 { font: 700 11px "Space Grotesk", sans-serif; color: var(--ink); }
+.when { font-size: 8.2px; color: var(--ink-2); white-space: nowrap; }
+.job.now .when { color: var(--bg); background: var(--mint); padding: .4mm 1.6mm; border-radius: 99px; font-weight: 600; }
+.job-role { font-size: 8.4px; color: #6a5f80; margin: .2mm 0 .9mm; }
+.job ul li { position: relative; padding-left: 3mm; font-size: 9.3px; line-height: 1.48; color: var(--ink-2); }
+.job ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--c, #0d7f55); }
+.job:nth-child(5n + 1) ul li::before { background: #1f9e62; } .job:nth-child(5n + 2) ul li::before { background: var(--bl); }
+.job:nth-child(5n + 3) ul li::before { background: #e0457b; } .job:nth-child(5n + 4) ul li::before { background: #e39b12; }
+.job:nth-child(5n + 5) ul li::before { background: #8a5cd6; }
+.job b { color: var(--ink); font-weight: 600; }
+
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 3mm; }
+.projects li { padding: 2mm 2.6mm; border-radius: 2.6mm; border: 1.5px solid var(--ink); background: #fff; box-shadow: 1.2mm 1.2mm 0 var(--pc); }
+.projects li:nth-child(1) { --pc: var(--pk); } .projects li:nth-child(2) { --pc: var(--mt); }
+.projects li:nth-child(3) { --pc: var(--yl); } .projects li:nth-child(4) { --pc: #a9c8ef; }
+.projects h3 { font: 700 10px "Space Grotesk", sans-serif; color: var(--ink); }
+.projects h3 .mono { font-size: 7.6px; font-weight: 400; color: #6a5f80; margin-left: 1mm; }
+.projects p { font-size: 8.8px; line-height: 1.4; color: var(--ink-2); margin-top: .5mm; }

@@ -32,6 +32,7 @@ window.NL = {
   "hero.role": "Creative developer. Ik maak",
   "hero.cta": "Bekijk mijn werk",
   resume: "CV ↗",
+  "resume.href": "assets/resume-nl.pdf",
   "stat.projects": "projecten te zien",
   "stat.companies": "bedrijven waar ik werkte",
   "stat.engines": "engines, plus eigen C++",

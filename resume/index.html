@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Armin Karimi Birgani · Resume</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="resume.css" />
+</head>
+<!--
+  The resume in the portfolio's style, one A4 page, in English (?lang=en) or Dutch (?lang=nl).
+  The PDFs in assets/ are printed from this page: see README.md ("Resume").
+-->
+<body>
+  <main class="page">
+    <aside class="side">
+      <div class="photo"><img src="../assets/armin.webp" alt="" /></div>
+
+      <section>
+        <h2 data-t="contact"></h2>
+        <ul class="contact">
+          <li><a href="mailto:armin.rkb@gmail.com">armin.rkb@gmail.com</a></li>
+          <li><a href="https://armin-rkb.github.io/">armin-rkb.github.io</a></li>
+          <li><a href="https://www.linkedin.com/in/armin-rkb/">linkedin.com/in/armin-rkb</a></li>
+          <li><a href="https://github.com/Armin-rkb">github.com/Armin-rkb</a></li>
+          <li><a href="https://armini.itch.io/">armini.itch.io</a></li>
+        </ul>
+      </section>
+
+      <section id="skills"></section>
+
+      <section>
+        <h2 data-t="spoken"></h2>
+        <ul class="plain" id="spoken"></ul>
+      </section>
+
+      <section>
+        <h2 data-t="interests"></h2>
+        <p class="interests" data-t="interestList"></p>
+      </section>
+    </aside>
+
+    <div class="main">
+      <header class="head">
+        <p class="kicker mono" data-t="kicker"></p>
+        <h1>Armin Karimi <span class="grad">Birgani</span></h1>
+        <p class="role" data-t="role"></p>
+        <p class="profile" data-t="profile"></p>
+      </header>
+
+      <section>
+        <h2 class="sec"><span class="mono">01</span> <span data-t="experience"></span></h2>
+        <ol class="jobs" id="jobs"></ol>
+      </section>
+
+      <section>
+        <h2 class="sec"><span class="mono">02</span> <span data-t="education"></span></h2>
+        <ul class="edu" id="edu"></ul>
+      </section>
+
+      <section>
+        <h2 class="sec"><span class="mono">03</span> <span data-t="projectsTitle"></span></h2>
+        <ul class="projects" id="projects"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const T = {
+      en: {
+        contact: "Contact", spoken: "Languages", interests: "Interests",
+        interestList: "Souls-likes · fighting games · retro games · fashion and making clothes · photography · table football",
+        kicker: "// resume",
+        role: "Creative Developer",
+        profile: "Creative developer with a background in gameplay programming, VR and serious games. I combine code, design and tools to turn ideas into playable, polished experiences, from an Apple Arcade hit to a game console for people with disabilities. Today I'm the technical bridge between hospital software and the people who use it, and I build with AI in the loop: Claude Code is my daily development partner.",
+        experience: "Experience", education: "Education", projectsTitle: "Selected projects",
+        present: "present",
+        spokenList: ["Dutch · native", "English · fluent", "Persian (Farsi)"],
+        skills: [
+          ["Code", ["C++", "C#", "TypeScript", "JavaScript", ".NET", "OOP / DOP"]],
+          ["Engines & frameworks", ["Unity", "Unreal Engine", "Blueprint", "Godot", "React", "Phaser", "SFML", "VR"]],
+          ["Design", ["Game design", "Level design", "UX/UI", "Accessible design", "Prototyping", "Playtesting"]],
+          ["AI-assisted development", ["Claude Code", "Multi-agent workflows", "Prompt & context engineering", "AI-assisted testing"]],
+          ["Tools", ["Git", "Perforce", "Scrum", "HL7 FHIR"]],
+        ],
+        jobs: [
+          ["NewCompliance", "Technical Application Specialist", "09/2025", null, [
+            "Configure the ACTiQ platform for hospitals, connecting their systems through standards like HL7 FHIR so clinical staff can simplify communication and workflows",
+            "Solve technical issues and turn what care teams need into working setups",
+          ]],
+          ["Hulan", "Full Stack Developer", "02/2025", "08/2025", [
+            "Designed, led and built <b>Paint Splatters</b>, a relaxing interactive painting game for Pillo Play, a console played with a pressure-sensing cushion",
+            "Developed new game concepts to grow the platform",
+            "Built gamified Dutch reading tasks for children with dyslexia in <b>Asgaard Saga</b> (React), and improved a Digital Twin app",
+          ]],
+          ["Paladin Studios", "Gameplay Programmer", "11/2022", "04/2024", [
+            "<b>Cut the Rope 3</b> for Apple Arcade and Vision Pro, from prototype to post-release",
+            "Gameplay features for unannounced titles and race challenges for <b>Wayward Shoals</b>",
+            "Reviewed and interviewed candidates for new positions",
+          ]],
+          ["Vertigo Studios Amsterdam", "VR Programmer", "02/2022", "07/2022", [
+            "<b>Metro Awakening VR</b> (Unreal Engine 5): a designer tool for modular enemy spawn points",
+            "A sense-of-weight system that makes objects in your hands feel heavy in VR",
+          ]],
+          ["GamePoint", "Prototype Game Developer", "09/2017", "02/2018", [
+            "Prototyped casino games in Unity and built a Facebook Instant Yahtzee game",
+          ]],
+          ["Azerion", "(Junior) Game Developer", "02/2017", "09/2017", [
+            "Built new HTML5 games, ported Flash games to HTML5 and maintained a large HTML5 library; offered a summer job after the internship",
+          ]],
+        ],
+        edu: [
+          ["Breda University of Applied Sciences", "Creative Media and Game Technologies", "2018 – 2022"],
+          ["Mediacollege Amsterdam", "Game Developer", "2014 – 2018"],
+        ],
+        projects: [
+          ["RedoDungeon", "Solo · Unity 6", "8-player Souls-like with battle royale rules, online and split-screen, built with Claude Code"],
+          ["Paint Splatters", "Hulan", "Sensory painting game for players with intellectual or multiple disabilities"],
+          ["Cut the Rope 3", "Paladin Studios", "Physics puzzler for Apple Arcade, iOS, tvOS and visionOS"],
+          ["Vedelem: The Golden Horde", "BUas · Unity DOTS", "Real-time strategy on Steam: camera, UI and DOTS gameplay systems"],
+        ],
+      },
+      nl: {
+        contact: "Contact", spoken: "Talen", interests: "Interesses",
+        interestList: "Souls-likes · fighting games · retrogames · mode en kleding maken · fotografie · tafelvoetbal",
+        kicker: "// curriculum vitae",
+        role: "Creative Developer",
+        profile: "Creative developer met een achtergrond in gameplay programming, VR en serious games. Ik combineer code, design en tools om ideeën om te zetten in speelbare, verzorgde ervaringen, van een Apple Arcade-hit tot een spelcomputer voor mensen met een beperking. Vandaag ben ik de technische brug tussen ziekenhuissoftware en de mensen die ermee werken, en ik bouw samen met AI: Claude Code is mijn dagelijkse ontwikkelpartner.",
+        experience: "Werkervaring", education: "Opleidingen", projectsTitle: "Uitgelichte projecten",
+        present: "heden",
+        spokenList: ["Nederlands · moedertaal", "Engels · vloeiend", "Perzisch (Farsi)"],
+        skills: [
+          ["Code", ["C++", "C#", "TypeScript", "JavaScript", ".NET", "OOP / DOP"]],
+          ["Engines & frameworks", ["Unity", "Unreal Engine", "Blueprint", "Godot", "React", "Phaser", "SFML", "VR"]],
+          ["Design", ["Game design", "Level design", "UX/UI", "Toegankelijk ontwerp", "Prototypen", "Playtesten"]],
+          ["AI-ondersteund ontwikkelen", ["Claude Code", "Multi-agent-workflows", "Prompt- & context-engineering", "Testen met AI"]],
+          ["Tools", ["Git", "Perforce", "Scrum", "HL7 FHIR"]],
+        ],
+        jobs: [
+          ["NewCompliance", "Technical Application Specialist", "09/2025", null, [
+            "Configureer het ACTiQ-platform voor ziekenhuizen, dat hun systemen verbindt via standaarden als HL7 FHIR, zodat zorgpersoneel communicatie en werkprocessen eenvoudiger maakt",
+            "Los technische problemen op en vertaal wat zorgteams nodig hebben naar werkende oplossingen",
+          ]],
+          ["Hulan", "Full Stack Developer", "02/2025", "08/2025", [
+            "<b>Verfspetters</b> ontworpen, geleid en gebouwd: een ontspannende interactieve schildergame voor Pillo Play, een spelcomputer die je bestuurt met een kussen met druksensor",
+            "Nieuwe gameconcepten ontwikkeld om het platformaanbod uit te breiden",
+            "Gegamificeerde Nederlandse leesopdrachten gemaakt voor kinderen met dyslexie in <b>Asgaard Saga</b> (React), en een Digital Twin-app verbeterd",
+          ]],
+          ["Paladin Studios", "Gameplay Programmer", "11/2022", "04/2024", [
+            "<b>Cut the Rope 3</b> voor Apple Arcade en Vision Pro, van prototype tot na de release",
+            "Gameplayfuncties voor onaangekondigde titels en racechallenges voor <b>Wayward Shoals</b>",
+            "Kandidaten beoordeeld en geïnterviewd voor nieuwe functies",
+          ]],
+          ["Vertigo Studios Amsterdam", "VR Programmer", "02/2022", "07/2022", [
+            "<b>Metro Awakening VR</b> (Unreal Engine 5): een tool voor designers om modulaire spawnpunten voor vijanden te maken",
+            "Een sense-of-weight-systeem dat in VR het gevoel geeft dat je een voorwerp met gewicht vasthoudt",
+          ]],
+          ["GamePoint", "Prototype Game Developer", "09/2017", "02/2018", [
+            "Prototypes van kansspellen gemaakt in Unity en een Facebook Instant Yahtzee-game ontwikkeld",
+          ]],
+          ["Azerion", "(Junior) Game Developer", "02/2017", "09/2017", [
+            "Nieuwe HTML5-games gemaakt, Flash-games naar HTML5 omgezet en een grote bibliotheek HTML5-games onderhouden; na de stage een zomerbaan aangeboden gekregen",
+          ]],
+        ],
+        edu: [
+          ["Breda University of Applied Sciences", "Creative Media and Game Technologies", "2018 – 2022"],
+          ["Mediacollege Amsterdam", "Game Developer", "2014 – 2018"],
+        ],
+        projects: [
+          ["RedoDungeon", "Solo · Unity 6", "Souls-like voor 8 spelers met battle-royaleregels, online en split-screen, gebouwd met Claude Code"],
+          ["Verfspetters", "Hulan", "Prikkelende schildergame voor spelers met een verstandelijke of meervoudige beperking"],
+          ["Cut the Rope 3", "Paladin Studios", "Natuurkundige puzzelgame voor Apple Arcade, iOS, tvOS en visionOS"],
+          ["Vedelem: The Golden Horde", "BUas · Unity DOTS", "Real-time strategy op Steam: camera, UI en DOTS-gameplaysystemen"],
+        ],
+      },
+    };
+
+    const lang = new URLSearchParams(location.search).get("lang") === "nl" ? "nl" : "en";
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    if (lang === "nl") document.title = "Armin Karimi Birgani · CV";
+    document.querySelectorAll("[data-t]").forEach((el) => (el.innerHTML = t[el.dataset.t]));
+
+    document.getElementById("skills").innerHTML = t.skills.map(([name, items], k) =>
+      `<h2>${name}</h2><ul class="chips c${k}">${items.map((s) => `<li>${s}</li>`).join("")}</ul>`).join("");
+    document.getElementById("spoken").innerHTML = t.spokenList.map((s) => `<li>${s}</li>`).join("");
+
+    const n = t.jobs.length;
+    document.getElementById("jobs").innerHTML = t.jobs.map(([co, role, from, to, pts], k) => `
+      <li class="job${to ? "" : " now"}">
+        <span class="lvl" style="--k:${k}">${n - k}</span>
+        <div class="job-head"><h3>${co}</h3><span class="when mono">${from} – ${to || t.present}</span></div>
+        <p class="job-role mono">${role}</p>
+        <ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul>
+      </li>`).join("");
+
+    document.getElementById("edu").innerHTML = t.edu.map(([school, course, years]) =>
+      `<li><div class="job-head"><h3>${school}</h3><span class="when mono">${years}</span></div><p class="job-role mono">${course}</p></li>`).join("");
+
+    document.getElementById("projects").innerHTML = t.projects.map(([name, where, what]) =>
+      `<li><h3>${name} <span class="mono">${where}</span></h3><p>${what}</p></li>`).join("");
+  </script>
+</body>
+</html>
