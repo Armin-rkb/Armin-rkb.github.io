@@ -119,7 +119,7 @@
       <div class="card-body">
         <h3>${p.title}</h3>
         <p class="sub">${p.company ? p.company + " · " : ""}${p.genre}</p>
-        <div class="tags"><span>${p.engine}</span><span>${p.language}</span>${p.time ? `<span>${p.time}</span>` : ""}</div>
+        <div class="tags">${[p.engine, p.language].filter(Boolean).map((t) => `<span>${t}</span>`).join("")}${p.time ? `<span>${p.time}</span>` : ""}</div>
       </div>`;
     grid.appendChild(card);
   });
@@ -173,6 +173,7 @@
     $(".m-points", modal).innerHTML = p.points.map((t) => `<li>${t}</li>`).join("");
     $(".m-link", modal).innerHTML = p.link ? `<a class="btn primary" href="${p.link.href}" target="_blank" rel="noopener">Play on ${p.link.label} ↗</a>` : "";
     if (p.link?.label === "GitHub") $(".m-link a", modal).textContent = "View on GitHub ↗";
+    if (p.link?.text) $(".m-link a", modal).textContent = p.link.text;
     modal.showModal();
   }
   const closeModal = () => modal.close();

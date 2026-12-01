@@ -1,9 +1,25 @@
 // All portfolio content lives here, so adding a project is one new entry.
 // kind: "studio" | "university" | "personal"
 // video: a YouTube id (thumbnail and player come from it), or image: a file in assets/
-// link: { href, label } for the store or itch page
+// link: { href, label } for the store or itch page (optional text overrides the button label)
 
 window.PROJECTS = [
+  {
+    title: "Paint Splatters",
+    kind: "studio",
+    company: "Hulan",
+    role: "Game designer, lead and developer",
+    genre: "Sensory painting game",
+    platform: "Pillo Play (pressure-sensing cushion)",
+    image: "assets/paint-splatters.jpg",
+    link: { href: "https://pillo.nl/de-games/", label: "Pillo", text: "See it on pillo.nl ↗" },
+    points: [
+      "Came up with, designed and led the game from concept to release",
+      "Squeeze, push or hit the cushion to fling paint across the room; the harder you press, the bigger the splatter",
+      "Built for players with intellectual or multiple disabilities: every touch gives a satisfying result, even for slow reactions",
+    ],
+    featured: true,
+  },
   {
     title: "Cut the Rope 3",
     kind: "studio",
