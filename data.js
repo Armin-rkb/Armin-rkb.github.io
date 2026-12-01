@@ -137,6 +137,24 @@ window.PROJECTS = [
     points: ["AI patrolling", "AI field-of-view detection", "Behaviour tree"],
   },
   {
+    title: "Quest Forge",
+    kind: "personal",
+    genre: "AI quest design tool",
+    platform: "Web (try it in your browser)",
+    engine: "Claude API",
+    language: "JavaScript",
+    team: "Solo",
+    image: "assets/quest-forge.jpg",
+    link: { href: "lab/quest-forge/", label: "the web", text: "Try Quest Forge ↗" },
+    points: [
+      "Describe a character or place and Claude designs a full side quest: giver, objectives, a choice with consequences and a twist",
+      "Structured outputs: a Zod schema guarantees game-ready JSON you can load into a quest or dialogue system",
+      "Runs in the browser with the official Anthropic SDK and the visitor's own key; no backend",
+      "Handles bad keys, rate limits and declined requests with clear messages and a server-side fallback model",
+    ],
+    featured: true,
+  },
+  {
     title: "TAPESBOUND",
     kind: "personal",
     genre: "2D role-playing game",
@@ -181,6 +199,6 @@ window.SKILLS = {
   Languages: ["C++", "C#", "TypeScript", "JavaScript"],
   "Engines & frameworks": ["Unity", "Unreal Engine", "React", "Phaser", "SFML"],
   Design: ["Prototyping", "Wireframing", "Storyboarding", "Gamification"],
-  "AI-assisted development": ["Claude Code", "Multi-agent workflows", "Prompt & context engineering", "AI-assisted testing & code review", "Build & release automation"],
+  "AI-assisted development": ["Claude Code", "Claude API", "Structured outputs", "Multi-agent workflows", "Prompt & context engineering", "AI-assisted testing & code review", "Build & release automation"],
   "Source control": ["Git", "Perforce", "Fork", "Sourcetree", "TortoiseSVN"],
 };

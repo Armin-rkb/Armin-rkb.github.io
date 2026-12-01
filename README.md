@@ -21,6 +21,10 @@ Then open http://localhost:8000.
 This repo is named `Armin-rkb.github.io`, so GitHub Pages serves it at https://armin-rkb.github.io
 (Settings → Pages → Deploy from branch → `main` / root). Every push to `main` updates the site.
 
+## Lab: Quest Forge
+
+`lab/quest-forge/` is a small Claude API tool (structured outputs, visitor brings their own key). See its README for how `vendor.js` is built.
+
 ## Hidden extra
 
 Type the Konami code (↑↑↓↓←→←→BA) on the page.

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quest Forge · Armin Karimi Birgani</title>
+  <meta name="description" content="Describe a character or a place and Quest Forge uses the Claude API to design a playable side quest as game-ready JSON." />
+  <meta name="theme-color" content="#07060d" />
+  <link rel="icon" href="../../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="quest-forge.css" />
+</head>
+<body>
+  <header class="qf-top">
+    <a class="qf-back mono" href="../../#projects">← armin-rkb.github.io</a>
+  </header>
+
+  <main class="qf">
+    <section class="qf-intro">
+      <p class="mono kicker">// lab experiment</p>
+      <h1>Quest <span class="grad">Forge</span></h1>
+      <p class="lede">Describe a character, a place or a feeling. Claude designs a playable side quest around it: a quest giver, objectives, a real choice and a twist, returned as game-ready JSON you could load straight into a dialogue or quest system.</p>
+    </section>
+
+    <section class="qf-panel" aria-labelledby="forge-h">
+      <h2 id="forge-h" class="sr-only">Forge a quest</h2>
+
+      <label class="field">
+        <span class="mono label">Seed</span>
+        <textarea id="seed" rows="3" maxlength="600" placeholder="A retired lighthouse keeper who still lights the lamp every night, even though the sea dried up years ago."></textarea>
+      </label>
+
+      <div class="field">
+        <span class="mono label" id="tone-label">Tone</span>
+        <div class="tones" role="radiogroup" aria-labelledby="tone-label">
+          <button class="chip active" role="radio" aria-checked="true" data-tone="cozy">Cozy</button>
+          <button class="chip" role="radio" aria-checked="false" data-tone="eerie">Eerie</button>
+          <button class="chip" role="radio" aria-checked="false" data-tone="heroic">Heroic</button>
+          <button class="chip" role="radio" aria-checked="false" data-tone="comedic">Comedic</button>
+        </div>
+      </div>
+
+      <details class="key-box" id="key-box">
+        <summary class="mono">Use your own Claude API key</summary>
+        <label class="field">
+          <span class="sr-only">Anthropic API key</span>
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." />
+        </label>
+        <p class="fine">Your key stays in this tab's memory and goes straight from your browser to Anthropic. It is never stored or sent anywhere else, and it's gone when you close the page. Each quest costs a few cents on your account.</p>
+      </details>
+
+      <div class="actions">
+        <button class="btn primary" id="forge">Forge with Claude</button>
+        <button class="btn ghost" id="example">Show an example</button>
+      </div>
+      <p class="status mono" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="qf-out" id="out" hidden aria-live="polite">
+      <article class="quest" id="quest"></article>
+      <div class="out-actions">
+        <button class="btn ghost" id="copy-json">Copy JSON</button>
+        <button class="btn ghost" id="toggle-json" aria-expanded="false">View JSON</button>
+      </div>
+      <pre class="json mono" id="json" hidden></pre>
+    </section>
+
+    <section class="qf-how">
+      <h2>How it works</h2>
+      <ul>
+        <li><b>Structured outputs.</b> The quest shape is a Zod schema passed to the Claude API as the output format, so every response is valid JSON in exactly that shape. No regex scraping, no "please answer in JSON".</li>
+        <li><b>Designer-first prompt.</b> The system prompt asks for quests that respect the player's time: a clear hook, objectives that vary in verb, and a choice with consequences you can feel.</li>
+        <li><b>Safe failure.</b> Typed SDK errors for bad keys and rate limits, a server-side fallback model if a request is declined, and a clear message instead of a broken page.</li>
+        <li><b>No backend.</b> A static page on GitHub Pages using the official Anthropic TypeScript SDK in the browser, with your own key.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>Built by Armin Karimi Birgani with the Claude API</span>
+    <a href="../../">back to portfolio ↑</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
