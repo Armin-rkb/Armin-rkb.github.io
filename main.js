@@ -409,6 +409,7 @@
   $$(".swatches button").forEach((sw) => sw.addEventListener("click", async () => {
     const hex = sw.dataset.hex;
     zone.style.setProperty("--tint", hex);
+    drips.style.setProperty("--tint", hex);
     $$(".swatches button").forEach((b) => b.classList.toggle("on", b === sw));
     try { await navigator.clipboard.writeText(hex); } catch {}
     showToast(S().swatch(hex));

@@ -203,9 +203,12 @@ h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03e
   --tint: #f4e1c6; --ink: #1f1630; --ink-2: #463b5c;
   position: relative; isolation: isolate; overflow: hidden; color: var(--ink);
   margin: 0 clamp(8px, 2vw, 28px); border-radius: clamp(24px, 4vw, 48px);
-  background: color-mix(in srgb, var(--tint) 45%, #fffaf3);
+  --zone-bg: color-mix(in srgb, var(--tint) 45%, #fffaf3);
+  background: var(--zone-bg);
   transition: background-color .9s var(--ease);
 }
+/* the bottom edge settles into one even room colour, so the drips can continue it seamlessly */
+.color-zone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: -1; pointer-events: none; background: linear-gradient(transparent, var(--zone-bg) 85%); }
 .blobs { position: absolute; inset: 0; z-index: -1; filter: blur(70px); opacity: .6; pointer-events: none; }
 .blobs span { position: absolute; width: 42vw; max-width: 620px; aspect-ratio: 1; border-radius: 50%; animation: drift 22s ease-in-out infinite alternate; }
 .blobs span:nth-child(1) { background: var(--pk); left: -10%; top: -8%; }
@@ -414,23 +417,14 @@ main { overflow-x: clip; }
 
 /* About → Contact: paint dripping off the bottom of the colour room */
 .drips { position: relative; height: 0; margin: 0 clamp(8px, 2vw, 28px); z-index: 2; pointer-events: none; }
-/* each drip starts inside the room, fading in from the room's own colour, so there is no visible joint at the edge */
-.drips { --seep: 34px; --k: 1; }
-@media (max-width: 600px) { .drips { --seep: 22px; --k: .5; } }
+/* each drip starts exactly at the room's edge in the room's own colour, then turns into its paint colour */
+.drips { --tint: #f4e1c6; --zone-bg: color-mix(in srgb, var(--tint) 45%, #fffaf3); --k: 1; }
+@media (max-width: 600px) { .drips { --k: .5; } }
 .drips span {
-  position: absolute; top: calc(var(--seep) * -1); left: var(--x); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k) + var(--seep));
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 0%, transparent), color-mix(in srgb, var(--c) 55%, transparent) calc(var(--seep) * .6), var(--c) var(--seep));
+  position: absolute; top: -1px; left: var(--x); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k));
+  background: linear-gradient(to bottom, var(--zone-bg), var(--zone-bg) 6px, var(--c) calc(30px + var(--h) * .15));
   border-radius: 0 0 999px 999px; transform-origin: top; transform: scaleY(0);
   transition: transform 1.6s cubic-bezier(.3, .9, .3, 1); transition-delay: var(--d);
-}
-/* a soft pool where the drip leaves the room, so the top widens like real paint */
-.drips span::before {
-  content: ""; position: absolute; left: 50%; top: 0; width: calc(var(--w) * var(--k) * 2.2); height: calc(var(--seep) + 6px);
-  transform: translateX(-50%); border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  background: radial-gradient(ellipse 50% 100% at 50% 0%, transparent 35%, color-mix(in srgb, var(--c) 0%, transparent) 36%, transparent 100%),
-              linear-gradient(to bottom, color-mix(in srgb, var(--c) 0%, transparent), color-mix(in srgb, var(--c) 70%, transparent));
-  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0%, #000 98%, transparent 100%);
-          mask-image: radial-gradient(ellipse 50% 100% at 50% 0%, #000 98%, transparent 100%);
 }
 .drips span::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--c); transform: translateX(-50%); }
 .drips.in span { transform: scaleY(1); }
