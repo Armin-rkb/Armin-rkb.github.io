@@ -81,6 +81,25 @@ window.NL = {
   "a.filter": "Projecten filteren",
   "a.photo": "Armin in een pastelkleurige outfit voor een bruine studioachtergrond",
   "a.close": "Sluiten",
+  "a.sides": "Een paar kanten van mij",
+
+  "st.dev": "Developer",
+  "st.design": "Game designer",
+  "st.photo": "Fotograaf",
+  "st.clothes": "Maakt kleding",
+  "st.music": "Muziekmaker",
+  "st.ai": "AI-bouwer",
+  "st.gamer": "Gamer",
+
+  "pal.label": "palet uit deze foto · tik om te herschilderen",
+  "pal.pink": "Shirtroze",
+  "pal.mint": "Vestmint",
+  "pal.green": "Zakgroen",
+  "pal.cream": "Zakcrème",
+  "pal.aqua": "Broekaqua",
+  "pal.orange": "Achtergrondoranje",
+  "pal.yellow": "Lampgeel",
+  "pal.blue": "Lampblauw",
 };
 
 window.STR = {
@@ -95,6 +114,7 @@ window.STR = {
     imageOf: (title, i) => `${title}, image ${i}`,
     copied: "Email copied. Talk soon!",
     konami: "+30 lives. Hyperspace engaged 🚀",
+    swatch: (hex) => `copied: ${hex}. Repainted the room.`,
   },
   nl: {
     roles: ["games waar mensen blij van worden.", "VR-werelden in Unreal.", "speelse ervaringen voor kinderen.", "tools met AI erin.", "van ideeën prototypes."],
@@ -107,5 +127,6 @@ window.STR = {
     imageOf: (title, i) => `${title}, afbeelding ${i}`,
     copied: "E-mailadres gekopieerd. Tot snel!",
     konami: "+30 levens. Hyperruimte geactiveerd 🚀",
+    swatch: (hex) => `gekopieerd: ${hex}. Kamer opnieuw geverfd.`,
   },
 };

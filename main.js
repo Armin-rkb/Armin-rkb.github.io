@@ -29,7 +29,19 @@
     desc.content = lang === "nl" ? NL["meta.desc"] : desc._en;
     $$(".lang-btn [data-l]").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
   }
+  // "a man of many colors": every letter gets its own colour from the photo's palette
+  const TAG_COLORS = ["#e0457b", "#1f9e62", "#e39b12", "#3b74c4", "#d4652a", "#8a5cd6", "#14a39a"];
+  function paintTag() {
+    const tag = $(".tag");
+    if (!tag) return;
+    const text = tag.textContent;
+    tag.setAttribute("aria-label", text);
+    let k = 0;
+    tag.innerHTML = text.split(" ").map((word) => `<span class="word" aria-hidden="true">${[...word].map((ch) =>
+      `<span class="lt" style="color:${TAG_COLORS[k++ % TAG_COLORS.length]}">${ch}</span>`).join("")}</span>`).join(" ");
+  }
   applyStatic();
+  paintTag();
 
   /* ---------- Starfield: flies toward you, tilts with the mouse, speeds up on scroll ---------- */
   const canvas = $("#stars");
@@ -320,12 +332,23 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------- Palette swatches: repaint the About room ---------- */
+  const zone = $(".color-zone");
+  $$(".swatches button").forEach((sw) => sw.addEventListener("click", async () => {
+    const hex = sw.dataset.hex;
+    zone.style.setProperty("--tint", hex);
+    $$(".swatches button").forEach((b) => b.classList.toggle("on", b === sw));
+    try { await navigator.clipboard.writeText(hex); } catch {}
+    showToast(S().swatch(hex));
+  }));
+
   /* ---------- EN / NL switch ---------- */
   $(".lang-btn").addEventListener("click", () => {
     lang = lang === "nl" ? "en" : "nl";
     try { localStorage.setItem("lang", lang); } catch {}
     if (modal.open) modal.close();
     applyStatic();
+    paintTag();
     renderProjects(true);
     renderSkills();
     resetTyped();

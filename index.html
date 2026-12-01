@@ -145,13 +145,37 @@
       <div class="grid" id="grid"></div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- ABOUT: the one bright room in the house -->
+    <div class="color-zone">
+    <div class="blobs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <section id="about" class="section about">
       <div class="photo reveal">
+        <ul class="stickers" aria-label="Some of my sides" data-i18n-attr="aria-label:a.sides">
+          <li style="--c: var(--pk); --r: -8deg; --x: -6%; --y: 6%;" data-i18n="st.dev">Developer</li>
+          <li style="--c: var(--mt); --r: 6deg; --x: 78%; --y: 2%;" data-i18n="st.design">Game designer</li>
+          <li style="--c: var(--yl); --r: -4deg; --x: 84%; --y: 34%;" data-i18n="st.photo">Photographer</li>
+          <li style="--c: var(--aq); --r: 9deg; --x: -10%; --y: 42%;" data-i18n="st.clothes">Makes clothes</li>
+          <li style="--c: var(--bl); --r: -7deg; --x: 80%; --y: 66%;" data-i18n="st.music">Music maker</li>
+          <li style="--c: var(--or); --r: 5deg; --x: -4%; --y: 78%;" data-i18n="st.ai">AI builder</li>
+          <li style="--c: var(--gr); --r: -3deg; --x: 34%; --y: 94%;" data-i18n="st.gamer">Gamer</li>
+        </ul>
         <div class="frame">
           <img src="assets/armin.jpg" alt="Armin standing in a pastel outfit against a brown studio backdrop" data-i18n-attr="alt:a.photo" loading="lazy" width="800" height="1200" />
         </div>
-        <span class="tag mono" data-i18n="about.tag">a man of many colors</span>
+        <p class="tag" data-i18n="about.tag">a man of many colors</p>
+        <div class="palette">
+          <p class="mono palette-label" data-i18n="pal.label">palette from this photo · tap to repaint</p>
+          <div class="swatches">
+            <button style="--s:#f6bfd2" data-hex="#f6bfd2" data-i18n-attr="aria-label:pal.pink" aria-label="Shirt pink"></button>
+            <button style="--s:#b5e6c0" data-hex="#b5e6c0" data-i18n-attr="aria-label:pal.mint" aria-label="Vest mint"></button>
+            <button style="--s:#3fae5a" data-hex="#3fae5a" data-i18n-attr="aria-label:pal.green" aria-label="Pocket green"></button>
+            <button style="--s:#f4e1c6" data-hex="#f4e1c6" data-i18n-attr="aria-label:pal.cream" aria-label="Pocket cream"></button>
+            <button style="--s:#9fe0d0" data-hex="#9fe0d0" data-i18n-attr="aria-label:pal.aqua" aria-label="Shorts aqua"></button>
+            <button style="--s:#d9804a" data-hex="#d9804a" data-i18n-attr="aria-label:pal.orange" aria-label="Backdrop orange"></button>
+            <button style="--s:#f5b52e" data-hex="#f5b52e" data-i18n-attr="aria-label:pal.yellow" aria-label="Light yellow"></button>
+            <button style="--s:#4f86c6" data-hex="#4f86c6" data-i18n-attr="aria-label:pal.blue" aria-label="Light blue"></button>
+          </div>
+        </div>
       </div>
       <div class="about-text">
         <header class="section-head reveal">
@@ -166,6 +190,7 @@
         <div class="skills reveal" id="skills"></div>
       </div>
     </section>
+    </div>
 
     <!-- CONTACT -->
     <section id="contact" class="section contact">
