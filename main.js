@@ -388,17 +388,19 @@
     setTimeout(() => el.classList.add("fade"), 7000);
     setTimeout(() => el.remove(), 8400);
   }
-  contact.addEventListener("click", (e) => {
-    if (e.target.closest("a, button")) return;
-    const r = contact.getBoundingClientRect();
+  // the splat area is the full screen width, wider than the content column, so listen on the page
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("a, button, dialog, .nav")) return;
+    const r = splats.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom) return;
     splat(e.clientX - r.left, e.clientY - r.top);
   });
   // a few splats land on their own the first time Contact comes into view
   new IntersectionObserver(([e], o) => {
     if (!e.isIntersecting) return;
     o.disconnect();
-    const r = contact.getBoundingClientRect();
-    [[0.14, 0.3], [0.86, 0.42], [0.22, 0.78], [0.8, 0.82]].forEach(([fx, fy], k) =>
+    const r = splats.getBoundingClientRect();
+    [[0.1, 0.3], [0.9, 0.42], [0.18, 0.78], [0.84, 0.82]].forEach(([fx, fy], k) =>
       setTimeout(() => splat(r.width * fx, r.height * fy, 120 + k * 20), 250 + k * 260));
   }, { threshold: 0.35 }).observe(contact);
 
