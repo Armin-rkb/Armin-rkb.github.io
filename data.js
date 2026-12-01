@@ -165,5 +165,6 @@ window.SKILLS = {
   Languages: ["C++", "C#", "TypeScript", "JavaScript"],
   "Engines & frameworks": ["Unity", "Unreal Engine", "React", "Phaser", "SFML"],
   Design: ["Prototyping", "Wireframing", "Storyboarding", "Gamification"],
+  "AI-assisted development": ["Claude Code", "Multi-agent workflows", "Prompt & context engineering", "AI-assisted testing & code review", "Build & release automation"],
   "Source control": ["Git", "Perforce", "Fork", "Sourcetree", "TortoiseSVN"],
 };

@@ -85,7 +85,7 @@
   });
 
   /* ---------- Typed role line ---------- */
-  const roles = ["VR worlds in Unreal.", "physics puzzles in Unity.", "AI that hunts you.", "tools for designers.", "games people love."];
+  const roles = ["games people love.", "VR worlds in Unreal.", "playful things for kids.", "tools with AI in the loop.", "ideas into prototypes."];
   const typed = $(".typed");
   if (reduced) typed.textContent = roles[0];
   else {
