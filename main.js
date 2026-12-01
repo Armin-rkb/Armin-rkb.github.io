@@ -2,6 +2,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
 
   /* ---------- Language: English is in the HTML, Dutch comes from i18n.js ---------- */
   let lang = detectLang();
@@ -61,7 +62,7 @@
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min((devicePixelRatio || 1) * pageZoom(), 3);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -374,7 +375,8 @@
     pts.forEach((p, k) => { d += ` Q${p.join(",")} ${mid(p, pts[(k + 1) % n]).join(",")}`; });
     return d + "Z";
   }
-  function splat(x, y, size = 90 + Math.random() * 110) {
+  const splatScale = () => Math.max(0.45, Math.min(1, splats.clientWidth / 1100));
+  function splat(x, y, size = (90 + Math.random() * 110) * splatScale()) {
     const el = document.createElement("div");
     el.className = "splat";
     el.style.cssText = `left:${x}px;top:${y}px;--size:${size}px;--c:${PAINT[(Math.random() * PAINT.length) | 0]};--rot:${(Math.random() * 360) | 0}deg`;
@@ -391,17 +393,19 @@
   // the splat area is the full screen width, wider than the content column, so listen on the page
   document.addEventListener("click", (e) => {
     if (e.target.closest("a, button, dialog, .nav")) return;
-    const r = splats.getBoundingClientRect();
+    const r = splats.getBoundingClientRect(), z = pageZoom();
     if (e.clientY < r.top || e.clientY > r.bottom) return;
-    splat(e.clientX - r.left, e.clientY - r.top);
+    splat((e.clientX - r.left) / z, (e.clientY - r.top) / z);
   });
   // a few splats land on their own the first time Contact comes into view
   new IntersectionObserver(([e], o) => {
     if (!e.isIntersecting) return;
     o.disconnect();
-    const r = splats.getBoundingClientRect();
-    [[0.1, 0.3], [0.9, 0.42], [0.18, 0.78], [0.84, 0.82]].forEach(([fx, fy], k) =>
-      setTimeout(() => splat(r.width * fx, r.height * fy, 120 + k * 20), 250 + k * 260));
+    const w = splats.clientWidth, h = splats.clientHeight, k0 = splatScale();
+    // keep the automatic splats out at the edges, clear of the heading and links
+    const spots = w < 700 ? [[0.02, 0.3], [0.98, 0.5], [0.02, 0.92], [0.98, 0.96]] : [[0.1, 0.3], [0.9, 0.42], [0.12, 0.8], [0.88, 0.84]];
+    spots.forEach(([fx, fy], k) =>
+      setTimeout(() => splat(w * fx, h * fy, (120 + k * 20) * k0), 250 + k * 260));
   }, { threshold: 0.35 }).observe(contact);
 
   /* ---------- Palette swatches: repaint the About room ---------- */
