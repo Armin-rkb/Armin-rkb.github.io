@@ -115,7 +115,7 @@
     el.textContent = "";
     const plain = document.createElement("span");
     plain.className = "sr-only";
-    plain.textContent = text;
+    plain.textContent = text.endsWith(" ") ? text : text + " ";
     el.appendChild(plain);
     for (const ch of text) {
       const span = document.createElement("span");
@@ -126,14 +126,35 @@
       delay += 0.035;
       el.appendChild(span);
     }
-    if (el.classList.contains("grad")) {
-      const chars = $$(".ch", el), n = chars.length;
-      chars.forEach((c, i) => {
-        c.style.setProperty("--gw", `${n * 100}%`);
-        c.style.setProperty("--gx", `${n > 1 ? (i / (n - 1)) * 100 : 0}%`);
-      });
-    }
   });
+  // one gradient runs across every coloured letter (Karimi, then Birgani): each letter shows its own slice
+  {
+    const chars = $$(".split.grad .ch"), n = chars.length;
+    chars.forEach((c, i) => {
+      c.style.setProperty("--gw", `${n * 100}%`);
+      c.style.setProperty("--gx", `${n > 1 ? (i / (n - 1)) * 100 : 0}%`);
+    });
+  }
+
+  /* ---------- Wavy rainbow underline under the name: flat at the start, bigger waves toward the end, flowing ---------- */
+  const wave = $(".name-wave path");
+  function wavePath(phase) {
+    const W = 400, mid = 12, lam = 34;
+    let d = "";
+    for (let x = 0; x <= W; x += 2) {
+      const amp = 9 * Math.pow(x / W, 1.8);
+      d += `${x ? " L" : "M"}${x},${(mid + amp * Math.sin((2 * Math.PI * x) / lam - phase)).toFixed(2)}`;
+    }
+    return d;
+  }
+  wave.setAttribute("d", wavePath(0));
+  if (!reduced) {
+    const t0 = performance.now();
+    (function flow(t) {
+      if (heroVisible && !document.hidden) wave.setAttribute("d", wavePath(((t - t0) / 1000) * 3.2));
+      requestAnimationFrame(flow);
+    })(t0);
+  }
 
   /* ---------- Typed role line ---------- */
   const typed = $(".typed");

@@ -96,13 +96,19 @@ a { color: inherit; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .hero-inner { position: relative; z-index: 2; width: min(1100px, 100%); }
 .eyebrow { color: var(--mint); font-size: 14px; margin: 0 0 18px; }
-.hero-title { font-size: clamp(48px, 10vw, 128px); line-height: .95; letter-spacing: -.04em; margin: 0 0 24px; font-weight: 700; }
+.name-wrap { display: inline-block; max-width: 100%; margin: 0 0 24px; }
+.hero-title { font-size: clamp(48px, 10vw, 128px); line-height: .95; letter-spacing: -.04em; margin: 0; font-weight: 700; }
+/* the rainbow underline: flat under the first name, growing into bigger waves, and flowing */
+.name-wave { display: block; width: 100%; height: clamp(16px, 3.2vw, 42px); margin-top: clamp(2px, .5vw, 8px); overflow: visible;
+  clip-path: inset(-20% 100% -20% 0); animation: wave-draw 1.6s var(--ease) .9s forwards; }
+.name-wave path { fill: none; stroke-width: clamp(3px, .45vw, 6px); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@keyframes wave-draw { to { clip-path: inset(-20% -2% -20% 0); } }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: .24em; margin-bottom: -.18em; }
 .split .ch { display: inline-block; transform: translateY(110%) rotate(8deg); opacity: 0; animation: rise .9s var(--ease) forwards; }
 @keyframes rise { to { transform: none; opacity: 1; } }
 /* gradient text can't span transformed letters, so each letter gets its own slice */
 .split.grad { background: none; animation: none; color: inherit; }
-.split.grad .ch { padding-bottom: .22em; margin-bottom: -.22em; background: var(--grad); background-size: var(--gw, 600%) 100%; background-position: var(--gx, 0) 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.split.grad .ch { padding-bottom: .22em; margin-bottom: -.22em; background: linear-gradient(90deg, var(--text) 0%, #bfeedd 12%, var(--mint) 32%, var(--blue) 58%, var(--pink) 80%, var(--amber) 100%); background-size: var(--gw, 600%) 100%; background-position: var(--gx, 0) 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-role { font-size: clamp(18px, 2.4vw, 26px); color: var(--muted); margin: 0 0 36px; display: grid; }
 .role-live, .role-size { grid-area: 1 / 1; }
 .role-size { visibility: hidden; font-weight: 600; }
@@ -343,6 +349,7 @@ body.warp .hero-title { animation: shake .5s linear 3; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
   .reveal, .split .ch, .skill-group li { opacity: 1; transform: none; }
+  .name-wave { clip-path: none; animation: none; }
 }
 
 /* =====================================================================
